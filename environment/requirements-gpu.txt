@@ -1,0 +1,16 @@
+# Deep models: additional packages on the GPU side. Python 3.12.16.
+# These versions were recorded in a later check of the model adapters, not during the original training runs.
+# pyKT 0.0.38 (commit ccbaf37b07e3e7ff7b2415475b2faacb967d54ea) is used from its source tree and is not included here.
+# The CUDA 12.8 build of PyTorch comes from PyTorch's own index.
+--extra-index-url https://download.pytorch.org/whl/cu128
+-r requirements-cpu.txt
+torch==2.11.0+cu128
+einops==0.8.2
+entmax==1.3
+networkx==3.7
+sympy==1.14.0
+tqdm==4.70.1
+matplotlib==3.11.2
+PyYAML==6.0.4
+# imported by FINER (p5/kt18p5_finer.py)
+psutil==7.2.2

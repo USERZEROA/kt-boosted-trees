@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.numba_cache/
+env/
+work/
+pykt-toolkit/
+*.npy
+*.npz
+*.pkl
+*.pt
+*.ckpt

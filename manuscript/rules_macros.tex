@@ -1,0 +1,662 @@
+\ifdefined\RulesAuditGuideScope\else
+\newcommand{\RulesAuditGuideScope}{Post hoc crosswalk. EST throughout. Source names denote snapshots or redacted document roles. Use the listed file digest to identify each original.}
+\newcommand{\RulesAuditGuideLinks}{Source gives document role and SHA-256. A position gives source key, one-based line, zero-based byte offset, byte count and fragment SHA-256. Offsets use the original file bytes.}
+\newcommand{\RulesAuditGuideText}{Text and English gloss share a key. Origin gives the position of each continuous source fragment. Decode escaped percent, underscore and braces. Read definitions as UTF-8 text. Expand only Value fields for print.}
+\newcommand{\RulesAuditGuideCase}{Case fields in order are historical status, Text keys, Value keys, source keys at lines, condition and consequence. Mixed cases describe the rule in force. All crosswalk interpretation is post hoc.}
+\newcommand{\RulesAuditGuideTime}{Mark fields are modification time, position, earliest listed digest witness for this audit and clock position. A listed edge points to the digest list. An embedded edge points to a later rule that quotes the digest.}
+\newcommand{\RulesAuditGuideLimit}{Edge fields are relation, digest, position. Input edges refer to input-list digests only. Times are reported from the manuscript and timing summaries. No signature or complete access history is distributed.}
+\newcommand{\RulesAuditGuideCheck}{Run the accompanying checker with --check and this file. Use --case with a Case key for the linked extracts, measurements and source pointers. Optional --source takes a source key and an authorised matching file.}
+\newcommand{\RulesAuditGuideReceipt}{PanelText@43 reports prior offline signature checks for Evidence through Prefilter and both input lists. Later witness times use Clock and Sequence. Sequence lines for Search, Hardware and Isolation are given in the cases. No timestamp was issued or independently revalidated here.}
+\newcommand{\RulesAuditGuideCoverage}{Coverage lists panel, model group, inclusive Value endpoints, base check, original isolation, amended isolation, strict retrieval, Case key and citations. The grouping transcribes the disclosed missing set. Reported completeness is panel-wide. Separate does not assert retrieval success.}
+\newcommand{\RulesAuditSourceBase}{Base rule|0bf07272c937e63ee410c82838492b03c74a6f730f9c01e4c359eba8032b51c2}
+\newcommand{\RulesAuditSourceFallback}{Amendment 1|80cdfe1eb24b069520a164d19f52bf3ff257acfd4ad0b38b1a261866644d1fff}
+\newcommand{\RulesAuditSourceStrict}{Amendment 4|55d140ca404f6051a022d94ebdf00a32594b0a6746c0b24435ece6e82a3f9d55}
+\newcommand{\RulesAuditSourceAccess}{Amendment 5|2828d0f20410df2bc84bf216402b69d5fed1ac168713415e67bcd9867dd4ae64}
+\newcommand{\RulesAuditSourceProtocol}{Amendment 3|2c5a98e35c5b7b15f1d7afadce9d1d7e035e608285dc7af5a47442dfff895062}
+\newcommand{\RulesAuditSourceParser}{Amendment 3b|b1cde6ea394b02ee45beea13200235b65b9d610e0eef022f9b8ba0d58e8c4685}
+\newcommand{\RulesAuditSourceFilter}{Amendment 5b|380f61b2c711b357684310f0a7475797737979bf952222dd6a7325af6487c78c}
+\newcommand{\RulesAuditSourceEvidence}{Amendment 5c|17b35da74343e014b5c15246e0264552552a802107842863c9a746337c8aea6a}
+\newcommand{\RulesAuditSourceListEvidence}{Digest list for 5c|b29fb181ecc43f6d0b6888f467e53342bff0a57062038b3fc5688d0fb03be836}
+\newcommand{\RulesAuditSourceTrace}{Amendment 5d|25481308acc83e0a1e3326b5aa86d6e0fa9ff4ab57f19df8186f200090cfb684}
+\newcommand{\RulesAuditSourceListTrace}{Digest list for 5d|57fea6ce85755393d214f9d0a4bbe7f89cab1ef33612fb1b283936cfd20cad54}
+\newcommand{\RulesAuditSourceSelector}{Amendment 5e|156f052a1e7231b0dd3f6cefdc7e5a9bd7986092238f97c608a05b9ce450740c}
+\newcommand{\RulesAuditSourceListSelector}{Digest list for 5e|6a4648a4b1e64eef1d23bfc00e6ab27dc7ab95fd58bb6202e123c66ffecf29be}
+\newcommand{\RulesAuditSourcePrefilter}{Amendment 5f|2dd758dde8d7c5924d9778c2ba621fb00bec7c9b4bffda116cb5b2e890718982}
+\newcommand{\RulesAuditSourceListPrefilter}{Digest list for 5f|c32b3bacb286330553feb09c88d9cfd60b79d2fd240b01772f5ea898b71cc062}
+\newcommand{\RulesAuditSourceSearch}{Amendment 5g|6778bb4395376e5c56fe3b9d52cfa13bdde126a0f0f8b3496cf2d933fcf38ac6}
+\newcommand{\RulesAuditSourceListSearch}{Digest list for 5g|e01476515654eb56d4b6b99d235d3e00d2f281da39eb08bfa99cf9d8af6ea2d7}
+\newcommand{\RulesAuditSourceHardware}{Amendment 5h|49acd8bdbc1ce4440fdae045875734a6c3f30ac1fe91b11c2a840ac9a6e19ed6}
+\newcommand{\RulesAuditSourceListHardware}{Digest list for 5h|a271f5db380cbdd85648d4648eafe57cb017a7a60bc71a576fa7281fdd947d76}
+\newcommand{\RulesAuditSourceIsolation}{Amendment 5i|a1a73515bf8cbcf77bd8192c8f67136bb778c6c1f4803a1ab8fa779df25576f7}
+\newcommand{\RulesAuditSourceListIsolation}{Digest list for 5i|b9fdad2d14533bd7df80731bcf39474c5dd6037b7ed8c33fbf5ff1de44643282}
+\newcommand{\RulesAuditSourceListAnalysis}{Digest list for main inputs|5bdffdd507a2b9a29ed44d52e5440fa4c4f5252b72164914b4790ed4439ca940}
+\newcommand{\RulesAuditSourceListRetuning}{Digest list for strict inputs|8a43bb29f4f88fc73dab9372a858f2375d3ccccc212c7fdaaf6a29ec553c76c3}
+\newcommand{\RulesAuditSourceTimes}{Retained modification times|2e7e05cd307e01639899202b3ce214c650926f5da9a4e0da70071c6fd7a6a413}
+\newcommand{\RulesAuditSourceSequence}{Recorded sequence|a4984d95413e59f7e505d81cd789e381c48736aac7ea84509506345df8580a57}
+\newcommand{\RulesAuditSourcePaper}{main.tex|f411514dbb6d4a079b4a5a52efa4c02b82b27127e77241fbcd819e81dc3c7214}
+\newcommand{\RulesAuditSourceDisclosure}{external_details.tex|3b3ccc801f0240176185a82972b9c34cc8e1eb814589ab1bafa5ee2cee52eced}
+\newcommand{\RulesAuditSourceOutcomes}{external_table.tex|0c2162d727e028a67c2dcfd1c232796ece44eb3563697f42aea00c5dc14aaefa}
+\newcommand{\RulesAuditSourceOverlap}{evidence_macros.tex|547bfbe4cc99900c82676b2e897d80685e46758b9ee9e013b4242b46af090c77}
+\newcommand{\RulesAuditSourceClock}{provenance_macros.tex|df4b74a892f801c2f268b5d60b6cf2b18d8a0f90d00d08599ee36c9f9a968978}
+\newcommand{\RulesAuditSourcePanel}{sv_macros.tex|6ad6b32763262560aad9b13f6051d48b930342674dd07fb34fe2233f29b85848}
+\newcommand{\RulesAuditSourcePanelText}{sv_table.tex|8e0377175f5a746a7977bd1c17d26a95527a72a2fba3ead2dc58a40f3acdc67a}
+\newcommand{\RulesAuditSourceTotals}{editor_macros.tex|989d8cf25ecdfe23aecbf9a68297f75df9f1cbfd2f97b9fb1b919864f8f23497}
+\newcommand{\RulesAuditSourceExtra}{editor_extra.tex|931fb111b07ab9c3eee94f4f108935f28de9655b62823d10d9faea0c024e72f7}
+\newcommand{\RulesAuditSourceHistory}{results_macros.tex|835fa4fdac96f38c0db549c6ba7f8f799e6cce35bdf909229c2b6d7801d45d70}
+\newcommand{\RulesAuditValueYear}{2026}
+\newcommand{\RulesAuditLocationYear}{Clock,29,463,4,158a323a7ba44870f23d96f1516dd70aa48e9a72db4ebb026b0a89e212a208ab}
+\newcommand{\RulesAuditValueTitleRead}{5c}
+\newcommand{\RulesAuditLocationTitleRead}{Paper,602,97872,2,f4df435df41a53e0ed8d0e16397d0287705803e94328316ef5b5ca97a9820e67}
+\newcommand{\RulesAuditValueDayOfLate}{13}
+\newcommand{\RulesAuditLocationDayOfLate}{Clock,81,3353,2,3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278}
+\newcommand{\RulesAuditValueDayOfFix}{14}
+\newcommand{\RulesAuditLocationDayOfFix}{Clock,97,4294,2,8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61}
+\newcommand{\RulesAuditValueSearchStamp}{05:26:43}
+\newcommand{\RulesAuditLocationSearchStamp}{Clock,97,4308,8,b162cb7c3c19148e64d1f89d2a00e88d862d4216471f72d805f60505b47f930f}
+\newcommand{\RulesAuditValueHardwareStamp}{06:04:40}
+\newcommand{\RulesAuditLocationHardwareStamp}{Clock,101,4542,8,de167cf0841eea5be9bd60951084a83afdd9991b00b8689b83b8efe253b096bc}
+\newcommand{\RulesAuditValueTraceStamp}{00:26:43}
+\newcommand{\RulesAuditLocationTraceStamp}{Clock,85,3607,8,7f88e32187093519261a590148d5a2adafed83b56ff5592363d6eeb905362ad0}
+\newcommand{\RulesAuditValueSelectStamp}{00:46:06}
+\newcommand{\RulesAuditLocationSelectStamp}{Clock,89,3843,8,df5a0f81247b61d09f5e6fad53e41d4aae74189e8d97e9d5e03fd5560315f2cf}
+\newcommand{\RulesAuditValueAccountStamp}{00:50:21}
+\newcommand{\RulesAuditLocationAccountStamp}{Clock,93,4073,8,5aa9137c219fda87a8f9982245314fd260d0372d42addd1deaa6ea635dae8c03}
+\newcommand{\RulesAuditValuePriorRuleTime}{15:29:00}
+\newcommand{\RulesAuditLocationPriorRuleTime}{Clock,56,1574,8,1c40fa276c0553780dd3f0033dcf1f5e901ae1d2469c21f12a35f511c6479846}
+\newcommand{\RulesAuditValueCorrectionTime}{19:18:57}
+\newcommand{\RulesAuditLocationCorrectionTime}{Clock,65,2232,8,0d791556124b570cc190a6b497c155776e3d095e4592dcc552a4fff3529dc753}
+\newcommand{\RulesAuditValueFilterTime}{23:36:20}
+\newcommand{\RulesAuditLocationFilterTime}{Clock,77,3128,8,49e330a80538360cf4bd89bcb46fb92d79ec1e937441ca32a606cd15a27303cb}
+\newcommand{\RulesAuditValueLaunchOne}{00:01:43}
+\newcommand{\RulesAuditLocationLaunchOne}{Clock,18,223,8,c4fd242784ab72a6b26603431d2c2751d71d1e1b5fda95e3beb6fae7c931de6f}
+\newcommand{\RulesAuditValueLaunchTwo}{00:16:55}
+\newcommand{\RulesAuditLocationLaunchTwo}{Clock,19,245,8,3c14fe436be6d80aae062a77e2a6790400f42883391cf2469a795824f5edc48f}
+\newcommand{\RulesAuditValueBaseTime}{00:23:54}
+\newcommand{\RulesAuditLocationBaseTime}{Clock,47,889,8,7176126c7cbb073f170a2c086d1be57ebba32f827feafe339a46a71af44dc4c2}
+\newcommand{\RulesAuditValueBaseDay}{11}
+\newcommand{\RulesAuditLocationBaseDay}{Clock,47,886,2,4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8}
+\newcommand{\RulesAuditValueFallbackTime}{00:53:30}
+\newcommand{\RulesAuditLocationFallbackTime}{Clock,50,1124,8,7f21ab015ed00fc4aa3cda66043ea76035f1ff0ca4d5a5b105d2f11e780f6194}
+\newcommand{\RulesAuditValueAccessDay}{12}
+\newcommand{\RulesAuditLocationAccessDay}{Clock,56,1571,2,6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918}
+\newcommand{\RulesAuditValueArray}{14:10:11--14:11:38}
+\newcommand{\RulesAuditLocationArray}{Clock,20,268,18,12a27dc7dcfe69cc866daa23b5da7f1e9d6427f90849fea73c73bfd4b7a2a056}
+\newcommand{\RulesAuditValueParsed}{14:16:03--14:16:11}
+\newcommand{\RulesAuditLocationParsed}{Clock,21,305,18,aa98b83ebb78efcdb4cec124f9ea96bd259a6f8e6b1e0baa565c24f6ab683917}
+\newcommand{\RulesAuditValueReleased}{15:29:15}
+\newcommand{\RulesAuditLocationReleased}{Clock,22,340,8,72f35d3d4162d0a14bb24ffcf26341e15975fca3f0f4ce1ca7c3395e018ff3cb}
+\newcommand{\RulesAuditValueUpper}{2026-12-13 19:12:45}
+\newcommand{\RulesAuditLocationUpper}{Panel,116,652,19,805bdd2dca0336a5dc477e78bb5764f882f9efd48f4608cc01b346fba7ad8c19}
+\newcommand{\RulesAuditValueBoundDay}{13}
+\newcommand{\RulesAuditLocationBoundDay}{Panel,116,660,2,3fdba35f04dc8c462986c992bcf875546257113072a909c162f7e470e581e278}
+\newcommand{\RulesAuditValueBoundTime}{19:12:45}
+\newcommand{\RulesAuditLocationBoundTime}{Panel,116,663,8,48a9c0d65d5819d976797ecfd104a50a11e988ad8c53bfd691139ca3771b59d4}
+\newcommand{\RulesAuditValueDecisionDay}{14}
+\newcommand{\RulesAuditLocationDecisionDay}{Panel,117,707,2,8527a891e224136950ff32ca212b45bc93f69fbb801c3b1ebedac52775f99e61}
+\newcommand{\RulesAuditValueFinish}{03:02:33}
+\newcommand{\RulesAuditLocationFinish}{Clock,34,590,8,87c19130cca9b76cab0e1e6a5c1e6e889684f1321eb546e13f3bcc6cdc08d35c}
+\newcommand{\RulesAuditValueInspection}{03:05:57}
+\newcommand{\RulesAuditLocationInspection}{Clock,35,614,8,f9af7c03699c04662b628d1851ec7cd981f2a1d35282d522ece4cd9bf4f884c1}
+\newcommand{\RulesAuditValueDispatch}{03:06--03:10}
+\newcommand{\RulesAuditLocationDispatch}{Clock,43,839,12,64a8f68c9c89cef4b8132c0229896a165ce09ac79bc1d8536af9ab0eb7241e86}
+\newcommand{\RulesAuditValueSearchWindow}{15:11--15:13}
+\newcommand{\RulesAuditLocationSearchWindow}{Paper,648,103751,12,0a0bb46f88cc8c42c17efcfde0a31fe1bf64ac821cca01b91da37bbdbd5ad8a4}
+\newcommand{\RulesAuditValueLines}{53}
+\newcommand{\RulesAuditLocationLines}{Paper,648,103890,2,2858dcd1057d3eae7f7d5f782167e24b61153c01551450a628cee722509f6529}
+\newcommand{\RulesAuditValueGateTime}{19:19:27}
+\newcommand{\RulesAuditLocationGateTime}{Clock,68,2459,8,0c2f6fc3d25851523d717a99ba8516d55ad41f27f7c01b1a97b6f50c3b85880c}
+\newcommand{\RulesAuditValueAnswerTime}{19:19:43}
+\newcommand{\RulesAuditLocationAnswerTime}{Paper,680,107692,8,0572d9055c8f669c724152106450231a09e0679103b2b253e7bb13d3563941eb}
+\newcommand{\RulesAuditValueLockTime}{20:22:38}
+\newcommand{\RulesAuditLocationLockTime}{Paper,680,107852,8,81d13b0440d69e0b633a39adbae2c5785dc5ebc869d359a55245a1e0aeea439a}
+\newcommand{\RulesAuditValueRepairTime}{20:00:55}
+\newcommand{\RulesAuditLocationRepairTime}{Paper,680,107780,8,d8343c70a3ffd22017a7a4f905b88eb8d763c350f9d811d748b73df9e18e5439}
+\newcommand{\RulesAuditValueScoreDay}{15}
+\newcommand{\RulesAuditLocationScoreDay}{Clock,36,648,2,e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb}
+\newcommand{\RulesAuditValueScoreTime}{00:48}
+\newcommand{\RulesAuditLocationScoreTime}{Clock,36,651,5,40832dfc712af71f3934cf9300d476c30d15fc4115b3d5bbd7c1ee402a1ff069}
+\newcommand{\RulesAuditValueListTime}{00:46:27}
+\newcommand{\RulesAuditLocationListTime}{Clock,40,777,8,e9538fcb4de0d8425bfb4c6ef18fe0956791143db5ee4ba4ee623c91e05c0bae}
+\newcommand{\RulesAuditValueChangeTime}{00:15:12}
+\newcommand{\RulesAuditLocationChangeTime}{Clock,105,4772,8,6a105934389f7019587be47d9a3c7ee09ffd0c6f34e50b268a85b3e41ba1519c}
+\newcommand{\RulesAuditValueCut}{2026-12-12 02:09}
+\newcommand{\RulesAuditLocationCut}{History,151,4632,16,ede95933ebebf188b3c567b54799b358fec95c846eee44aa1d91a3007385f4bc}
+\newcommand{\RulesAuditValueMainRun}{02:52:28}
+\newcommand{\RulesAuditLocationMainRun}{Panel,118,742,8,6d809f82c26f899874b56bee8f5eb343deb9cdb2f9a78af0088142990859324b}
+\newcommand{\RulesAuditValueTurn}{08:55}
+\newcommand{\RulesAuditLocationTurn}{Paper,634,100813,5,f17c9165b5c5cbcddf420e5e76c220e1bfa9b23f4b232b237837d5dd48d64234}
+\newcommand{\RulesAuditValueIntegrity}{10:13}
+\newcommand{\RulesAuditLocationIntegrity}{Paper,634,100860,5,23c16fb3fadc2941eb3ccaf4166775ff0b786c4ac12b42ece5c8e773b35a35f2}
+\newcommand{\RulesAuditValueEarly}{D14}
+\newcommand{\RulesAuditLocationEarly}{Paper,638,101286,3,0683c2bb5f8f1c15900b8b2f8126993f9f056ebde4758997e996ded4557b72ad}
+\newcommand{\RulesAuditValueLater}{D17}
+\newcommand{\RulesAuditLocationLater}{Paper,641,101876,3,1d3a071aecf272a7b72d68659ffd251c94a39817614912fc97fc969725000774}
+\newcommand{\RulesAuditValueSearchID}{D24}
+\newcommand{\RulesAuditLocationSearchID}{Paper,648,103632,3,7d29060f2cc06f51b290fa04810a991d20e4e38d308b926e67334bc6fc1a7cef}
+\newcommand{\RulesAuditValueRevision}{D26}
+\newcommand{\RulesAuditLocationRevision}{Paper,650,104333,3,708cd051cd714b48c4e0b70d26760dc055b03e2922895e86efa08ea3cff3c645}
+\newcommand{\RulesAuditValueFallbackID}{D08}
+\newcommand{\RulesAuditLocationFallbackID}{Paper,632,100419,3,9fc2e5daf6bbb9d8b3de0eb37e55700de44b705548043d2b5c11c844e7d3c5ae}
+\newcommand{\RulesAuditValueGradeWins}{5}
+\newcommand{\RulesAuditLocationGradeWins}{Base,110,9828,1,ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d}
+\newcommand{\RulesAuditValueGainMin}{4}
+\newcommand{\RulesAuditLocationGainMin}{Base,111,9996,1,4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a}
+\newcommand{\RulesAuditValueMedian}{1.0}
+\newcommand{\RulesAuditLocationMedian}{Base,110,9904,3,d0ff5974b6aa52cf562bea5921840c032a860a91a3512f7fe8f768f6bbe005f6}
+\newcommand{\RulesAuditValueTop}{2}
+\newcommand{\RulesAuditLocationTop}{Panel,131,1147,1,d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35}
+\newcommand{\RulesAuditValueGrid}{9}
+\newcommand{\RulesAuditLocationGrid}{Base,227,19146,1,19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7}
+\newcommand{\RulesAuditValueDecayGrid}{12}
+\newcommand{\RulesAuditLocationDecayGrid}{Evidence,196,24959,2,6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918}
+\newcommand{\RulesAuditValueOldGrid}{6}
+\newcommand{\RulesAuditLocationOldGrid}{Fallback,96,8911,1,e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683}
+\newcommand{\RulesAuditValueStartFold}{0}
+\newcommand{\RulesAuditLocationStartFold}{Panel,102,254,1,5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9}
+\newcommand{\RulesAuditValueWindow}{0–120}
+\newcommand{\RulesAuditLocationWindow}{Trace,49,5843,7,58f1efc02f61762d3e3017ae93d1eb4dc277033d9586d6916496899967af38ff}
+\newcommand{\RulesAuditValueUnknownWindow}{60}
+\newcommand{\RulesAuditLocationUnknownWindow}{Trace,51,6443,2,39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9}
+\newcommand{\RulesAuditValueLate}{18}
+\newcommand{\RulesAuditLocationLate}{Clock,41,801,2,4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a}
+\newcommand{\RulesAuditValueAuxCode}{N1}
+\newcommand{\RulesAuditLocationAuxCode}{Paper,293,45267,2,b79f477f6d435116155b1121455748240bb5e7c81f7043519980df21a8167ca1}
+\newcommand{\RulesAuditValueBaseMarker}{5c}
+\newcommand{\RulesAuditLocationBaseMarker}{Clock,81,3341,2,f4df435df41a53e0ed8d0e16397d0287705803e94328316ef5b5ca97a9820e67}
+\newcommand{\RulesAuditValueLaterMarker}{5d}
+\newcommand{\RulesAuditLocationLaterMarker}{Clock,85,3581,2,f2955448a458d97d0dc5f31d5debb34df2df789e67899c74cb135d87774b8e87}
+\newcommand{\RulesAuditValueAmendMark}{5i}
+\newcommand{\RulesAuditLocationAmendMark}{Clock,105,4746,2,7c3180d2b8be768e432a0e558277f0be09e62e1c13b369f9fd6cf18762fc715f}
+\newcommand{\RulesAuditValueLastA}{3}
+\newcommand{\RulesAuditLocationLastA}{Extra,16,266,1,4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce}
+\newcommand{\RulesAuditValueLastB}{4}
+\newcommand{\RulesAuditLocationLastB}{Extra,17,292,1,4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a}
+\newcommand{\RulesAuditValueFirstA}{0}
+\newcommand{\RulesAuditLocationFirstA}{Extra,13,188,1,5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9}
+\newcommand{\RulesAuditValueFirstB}{2}
+\newcommand{\RulesAuditLocationFirstB}{Extra,15,240,1,d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35}
+\newcommand{\RulesAuditValueReused}{37}
+\newcommand{\RulesAuditLocationReused}{Overlap,61,3645,2,7a61b53701befdae0eeeffaecc73f14e20b537bb0f8b91ad7c2936dc63562b25}
+\newcommand{\RulesAuditValueAdded}{51}
+\newcommand{\RulesAuditLocationAdded}{Overlap,62,3674,2,031b4af5197ec30a926f48cf40e11a7dbc470048a21e4003b7a3c07c5dab1baa}
+\newcommand{\RulesAuditValuePairs}{88}
+\newcommand{\RulesAuditLocationPairs}{Totals,287,9850,2,8b940be7fb78aaa6b6567dd7a3987996947460df1c668e698eb92ca77e425349}
+\newcommand{\RulesAuditValueBench}{8}
+\newcommand{\RulesAuditLocationBench}{Panel,129,1111,1,2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3}
+\newcommand{\RulesAuditValueAllKept}{8}
+\newcommand{\RulesAuditLocationAllKept}{Panel,138,1344,1,2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3}
+\newcommand{\RulesAuditValueDeepKept}{11}
+\newcommand{\RulesAuditLocationDeepKept}{Panel,140,1407,2,4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8}
+\newcommand{\RulesAuditValueSlots}{16}
+\newcommand{\RulesAuditLocationSlots}{Panel,134,1214,2,b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9}
+\newcommand{\RulesAuditValueAllOut}{0}
+\newcommand{\RulesAuditLocationAllOut}{Panel,139,1374,1,5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9}
+\newcommand{\RulesAuditValueDeepOut}{0}
+\newcommand{\RulesAuditLocationDeepOut}{Panel,141,1439,1,5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9}
+\newcommand{\RulesAuditValueOriginal}{24}
+\newcommand{\RulesAuditLocationOriginal}{Panel,112,522,2,c2356069e9d1e79ca924378153cfbbfb4d4416b1f99d41a2940bfdb66c5319db}
+\newcommand{\RulesAuditValueExtraNominees}{11}
+\newcommand{\RulesAuditLocationExtraNominees}{Panel,113,551,2,4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8}
+\newcommand{\RulesAuditValueDefaultWins}{7}
+\newcommand{\RulesAuditLocationDefaultWins}{Panel,202,4831,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueDefaultFixed}{7}
+\newcommand{\RulesAuditLocationDefaultFixed}{Panel,203,4870,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueDefaultMedian}{1.256436}
+\newcommand{\RulesAuditLocationDefaultMedian}{Panel,204,4910,8,9de7e40b008ffdfcb6206d542ad3b2af4b11e7b32fd43dae85f853e4d2f63796}
+\newcommand{\RulesAuditValueHistoricalWins}{7}
+\newcommand{\RulesAuditLocationHistoricalWins}{Panel,208,5080,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueHistoricalFixed}{7}
+\newcommand{\RulesAuditLocationHistoricalFixed}{Panel,209,5119,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueHistoricalMedian}{1.284313}
+\newcommand{\RulesAuditLocationHistoricalMedian}{Panel,210,5159,8,97ff20ebe20267fba9fb73f05f0464e10886390f92533a4eefafba703a935082}
+\newcommand{\RulesAuditValueStrictWins}{7}
+\newcommand{\RulesAuditLocationStrictWins}{Panel,214,5329,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueStrictFixed}{7}
+\newcommand{\RulesAuditLocationStrictFixed}{Panel,215,5368,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueStrictMedian}{1.261836}
+\newcommand{\RulesAuditLocationStrictMedian}{Panel,216,5408,8,00e3e304267e771828cb4a07f3dcdfb8c362e6a0c57039b16ca802438d7d7c27}
+\newcommand{\RulesAuditValueTraceWins}{7}
+\newcommand{\RulesAuditLocationTraceWins}{Panel,220,5579,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueTraceFixed}{7}
+\newcommand{\RulesAuditLocationTraceFixed}{Panel,221,5619,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueTraceMedian}{1.261836}
+\newcommand{\RulesAuditLocationTraceMedian}{Panel,222,5660,8,00e3e304267e771828cb4a07f3dcdfb8c362e6a0c57039b16ca802438d7d7c27}
+\newcommand{\RulesAuditValueUpgradeWins}{7}
+\newcommand{\RulesAuditLocationUpgradeWins}{Panel,226,5833,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueUpgradeFixed}{7}
+\newcommand{\RulesAuditLocationUpgradeFixed}{Panel,227,5872,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueJointWins}{7}
+\newcommand{\RulesAuditLocationJointWins}{Panel,232,6082,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueJointFixed}{7}
+\newcommand{\RulesAuditLocationJointFixed}{Panel,233,6121,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueGainWins}{6}
+\newcommand{\RulesAuditLocationGainWins}{Panel,238,6319,1,e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683}
+\newcommand{\RulesAuditValueGainFixed}{7}
+\newcommand{\RulesAuditLocationGainFixed}{Panel,239,6356,1,7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451}
+\newcommand{\RulesAuditValueMainList}{02:13:05}
+\newcommand{\RulesAuditLocationMainList}{Panel,122,908,8,60c6638a1ba9e524efeb4e780a707f139d0d37c6635fc29bb02c5036b29fefca}
+\newcommand{\RulesAuditValueStrictList}{22:59:07}
+\newcommand{\RulesAuditLocationStrictList}{Panel,119,785,8,ec3bc6f49713459333031027d61f6daf09bc645f462087bd9d762d5b368ec109}
+\newcommand{\RulesAuditValueStrictStart}{23:09:07}
+\newcommand{\RulesAuditLocationStrictStart}{Panel,120,828,8,839411f5776c80ae9ff87df89b44e1e8996896b9dc4a091de99391c565c91cb5}
+\newcommand{\RulesAuditValueTraceStart}{23:15:05}
+\newcommand{\RulesAuditLocationTraceStart}{Panel,121,867,8,54c81d4192a3cca82ff629671bdc908faf822c5c55857f33448993e26106c593}
+\newcommand{\RulesAuditValueErased}{0}
+\newcommand{\RulesAuditLocationErased}{History,147,4517,1,5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9}
+\newcommand{\RulesAuditValueAffected}{0}
+\newcommand{\RulesAuditLocationAffected}{History,148,4552,1,5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9}
+\newcommand{\RulesAuditValueTargets}{7{,}862}
+\newcommand{\RulesAuditLocationTargets}{Totals,4,30,7,943f0156b80ff562e7a43f847563884c0a98e1d7080925606ee394305cb8adc3}
+\newcommand{\RulesAuditValueScored}{60}
+\newcommand{\RulesAuditLocationScored}{Totals,5,65,2,39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9}
+\newcommand{\RulesAuditValueUnknown}{0.0044\%}
+\newcommand{\RulesAuditLocationUnknown}{Totals,6,92,8,2c4340a4259571652281fd0bda8ea159d3fc1dbbf2aad6ead5d08f2136c73285}
+\newcommand{\RulesAuditValueLogLead}{+0.25}
+\newcommand{\RulesAuditLocationLogLead}{Totals,10,335,5,43614345568d9bb5c1ceb383895c1668f673dd9f961f10841d30e61c223d2acf}
+\newcommand{\RulesAuditValueLogT}{.1159}
+\newcommand{\RulesAuditLocationLogT}{Totals,12,406,5,2571ed65c28a22415dbca4c998e0965c4903d58419c756e7c8537d1343c35c13}
+\newcommand{\RulesAuditValueLogF}{.0865}
+\newcommand{\RulesAuditLocationLogF}{Totals,16,542,5,9730d82816c71eeca1ef798930a9ede0c4e6a31b5c7156764ae23394931b25e8}
+\newcommand{\RulesAuditValuePrefixLead}{+0.23}
+\newcommand{\RulesAuditLocationPrefixLead}{Totals,26,895,5,580aa6d0dd628bcd6268db0aa253f16bb2c4c786d2ba7357217e25bc24f25656}
+\newcommand{\RulesAuditValuePrefixT}{.1519}
+\newcommand{\RulesAuditLocationPrefixT}{Totals,28,968,5,020c5a878e8fceec3cb4e7e0eabeaeb7e117b78b4cad4fd9dc82a1b52360be60}
+\newcommand{\RulesAuditValuePrefixF}{.1204}
+\newcommand{\RulesAuditLocationPrefixF}{Totals,32,1108,5,85824ada330fe2c3e73e0edaad5011a58ae9a1b7955e527257d2843a42ba9651}
+\newcommand{\RulesAuditValueVisibleLead}{+0.24}
+\newcommand{\RulesAuditLocationVisibleLead}{Totals,42,1471,5,2b426dd176c59e67f9f850763d11cb6db238df2564321a30c00fb245c4084838}
+\newcommand{\RulesAuditValueVisibleT}{1}
+\newcommand{\RulesAuditLocationVisibleT}{Totals,44,1542,1,6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b}
+\newcommand{\RulesAuditValueVisibleTRaw}{.1354}
+\newcommand{\RulesAuditLocationVisibleTRaw}{Totals,45,1570,5,baa372b1d8cd7e25f76a65543a6fa6e63b13661b48f8595851116ae82de0f4ba}
+\newcommand{\RulesAuditValueVisibleF}{1}
+\newcommand{\RulesAuditLocationVisibleF}{Totals,48,1674,1,6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b}
+\newcommand{\RulesAuditValueVisibleFRaw}{.1089}
+\newcommand{\RulesAuditLocationVisibleFRaw}{Totals,49,1702,5,6901b5d2b15f7a994f0770317e38cb557451b119bfdad88ab6d7909b176a5da3}
+\newcommand{\RulesAuditValuePenalty}{1}
+\newcommand{\RulesAuditLocationPenalty}{Totals,58,2016,1,6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b}
+\newcommand{\RulesAuditValueModels}{12}
+\newcommand{\RulesAuditLocationModels}{Totals,60,2045,2,6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918}
+\newcommand{\RulesAuditValuePrimary}{60}
+\newcommand{\RulesAuditLocationPrimary}{Totals,61,2072,2,39fa9ec190eee7b6f4dff1100d6343e10918d044c75eac8f9e9a2596173f80c9}
+\newcommand{\RulesAuditValueFolds}{5}
+\newcommand{\RulesAuditLocationFolds}{Totals,62,2098,1,ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d}
+\newcommand{\RulesAuditValueOpponents}{11}
+\newcommand{\RulesAuditLocationOpponents}{Totals,63,2125,2,4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8}
+\newcommand{\RulesAuditValueLimit}{0.1\%}
+\newcommand{\RulesAuditLocationLimit}{Totals,64,2152,5,1dbf842eafd422b35c1f64b17631d0dd9a6b93beeda9e7a98e7e189bf1720666}
+\newcommand{\RulesAuditValueAlpha}{0.05}
+\newcommand{\RulesAuditLocationAlpha}{Totals,65,2182,4,0602d7c813c1f6e7351a5832730f29daf739674976caba8d9dd955be838d46ea}
+\newcommand{\RulesAuditValueTrain}{957}
+\newcommand{\RulesAuditLocationTrain}{Totals,66,2215,3,46d4c7c3285e2d04cbf9d55aa79142a277c48372a71c1455971363f2b8f8ed67}
+\newcommand{\RulesAuditValueOutside}{68}
+\newcommand{\RulesAuditLocationOutside}{Totals,67,2248,2,a21855da08cb102d1d217c53dc5824a3a795c1c1a44e971bf01ab9da3a2acbbf}
+\newcommand{\RulesAuditValueOutsideRows}{89}
+\newcommand{\RulesAuditLocationOutsideRows}{Totals,68,2278,2,cd70bea023f752a0564abb6ed08d42c1440f2e33e29914e55e0be1595e24f45a}
+\newcommand{\RulesAuditValueInsideRows}{161{,}864}
+\newcommand{\RulesAuditLocationInsideRows}{Totals,69,2306,9,acc7457bbbf20ca5cf52920ceda8a4e09a1a35c777865f7f4e73787c0404effb}
+\newcommand{\RulesAuditValueInside}{1{,}196}
+\newcommand{\RulesAuditLocationInside}{Totals,70,2339,7,cb4a72c29a488d0b69ec7cf022b4ed65dab4f148edff344b9db826696faa2cd1}
+\newcommand{\RulesAuditValueTest}{239}
+\newcommand{\RulesAuditLocationTest}{Totals,71,2370,3,79bf08685d3138f9b109c3546780f056bc954fd69377b84a2cf23622e464897b}
+\newcommand{\RulesAuditValueRows}{161{,}953}
+\newcommand{\RulesAuditLocationRows}{Totals,72,2400,9,d739d1488129c62a8ef27748c9cb5d7d95d0e1b09603b27ecfee2cb37232f2af}
+\newcommand{\RulesAuditValueLacking}{52}
+\newcommand{\RulesAuditLocationLacking}{Totals,75,2440,2,41cfc0d1f2d127b04555b7246d84019b4d27710a3f3aff6e7764375b1e06e05d}
+\newcommand{\RulesAuditValueMissing}{42}
+\newcommand{\RulesAuditLocationMissing}{Totals,76,2469,2,73475cb40a568e8da8a045ced110137e159f890ac4da883b6b17dc651b3a8049}
+\newcommand{\RulesAuditValueAdditional}{10}
+\newcommand{\RulesAuditLocationAdditional}{Totals,77,2501,2,4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5}
+\newcommand{\RulesAuditValueInitial}{28}
+\newcommand{\RulesAuditLocationInitial}{Totals,78,2536,2,59e19706d51d39f66711c2653cd7eb1291c94d9b55eb14bda74ce4dc636d015a}
+\newcommand{\RulesAuditValueSupported}{18}
+\newcommand{\RulesAuditLocationSupported}{Totals,79,2572,2,4ec9599fc203d176a301536c2e091a19bc852759b255bd6818810a42c5fed14a}
+\newcommand{\RulesAuditValueLedger}{80}
+\newcommand{\RulesAuditLocationLedger}{Totals,80,2602,2,48449a14a4ff7d79bb7a1b6f3d488eba397c36ef25634c111b49baf362511afc}
+\newcommand{\RulesAuditTextLaunch}{早于本登记的时间戳}
+\newcommand{\RulesAuditOriginLaunch}{Base,8,800,27,406ec3168510c74bb593941350f97b90a79bda58690f5cac16876b81bc6b5890}
+\newcommand{\RulesAuditEnglishLaunch}{Queue release preceded the internal file stamp.}
+\newcommand{\RulesAuditTextSmoke}{都不用于任何选择}
+\newcommand{\RulesAuditOriginSmoke}{Base,11,1110,24,1f993635c9d705f43fc03a3d5731c1a4cae8fda9e1427aac9f3754f1e954de5f}
+\newcommand{\RulesAuditEnglishSmoke}{The smoke checks were reported as unused in selection.}
+\newcommand{\RulesAuditTextPrior}{两个最好的序列模型之间的差距全部小于 1 点}
+\newcommand{\RulesAuditOriginPrior}{Base,129,11647,60,fa23611a52405e7c81dd28cd9f6ce880d2f6d8479fc70d2ac1063e821477d002}
+\newcommand{\RulesAuditEnglishPrior}{Previous leading sequence models differed by less than one point.}
+\newcommand{\RulesAuditTextHolm}{对 8 个基准的 p\_b 做 Holm 校正，α = 0.05（单侧）}
+\newcommand{\RulesAuditOriginHolm}{Base,86,8547,62,1ea13ab84a2f8e6bda96684d0703cd2134000ea751f1f585efd7c0206cd68d75}
+\newcommand{\RulesAuditEnglishHolm}{Apply one-sided Holm across the eight benchmark tests.}
+\newcommand{\RulesAuditTextIntersection}{只有探针对每一个对手都显著时，这个基准才算胜出}
+\newcommand{\RulesAuditOriginIntersection}{Base,85,8453,69,5f8b856bf20d45d24e5e5c46d787603d0a172a889afcd5e8c0efa9df56b53e47}
+\newcommand{\RulesAuditEnglishIntersection}{A win requires significance against every opponent.}
+\newcommand{\RulesAuditTextGrade}{在 ≥ 5/8 个基准上胜出，且 8 个基准的领先 D\_\{b,c*\} 的中位数 ≥ 1.0 点}
+\newcommand{\RulesAuditOriginGrade}{Base,110,9820,91,29a10f8d87f1d64f8d593f7eb3dd0879cd32a622811d87a44ef5fb19f6709caf}
+\newcommand{\RulesAuditEnglishGrade}{Require at least five wins and a median lead of at least one point.}
+\newcommand{\RulesAuditTextGain}{去掉转移统计（−trans）使探针在 ≥ 4/8 个基准上显著下降}
+\newcommand{\RulesAuditOriginGain}{Base,111,9947,77,080ec37e025eb69000a14c563ac6dc33e111db0632fa9551fe1203b947e031b8}
+\newcommand{\RulesAuditEnglishGain}{Removing transitions must significantly hurt performance on at least four benchmarks.}
+\newcommand{\RulesAuditTextReplace}{两个最强对手和探针都换成调参后的版本，其他对手不变}
+\newcommand{\RulesAuditOriginReplace}{Base,112,10220,75,ce926b8f673924c1975584235614824f888aa1a53de77731c5a04fcbde6e3ce2}
+\newcommand{\RulesAuditEnglishReplace}{Retune the tree and both top opponents and leave the rest unchanged.}
+\newcommand{\RulesAuditTextDeep}{探针在 ≥ 4/8 个基准上胜出}
+\newcommand{\RulesAuditOriginDeep}{Base,114,10425,36,a46b552e7987e219aa42773d45d982f93adad1409ac89ba9c1283ba280ac60b4}
+\newcommand{\RulesAuditEnglishDeep}{The deep-only fallback requires four wins.}
+\newcommand{\RulesAuditTextBoth}{两种算法都满足}
+\newcommand{\RulesAuditOriginBoth}{Base,115,10536,21,48b55e08be219d1fd5a787deea29a0fcc7f24582e83177d9960dd0df2005455a}
+\newcommand{\RulesAuditEnglishBoth}{Both default and tuned comparisons must meet that condition.}
+\newcommand{\RulesAuditTextStop}{不写论文}
+\newcommand{\RulesAuditOriginStop}{Base,118,10791,12,7455ed7bfa0f016f9de8db0a3dfdeb5cc8672d3fc8c21ca1f51cc92225529983}
+\newcommand{\RulesAuditEnglishStop}{The residual branch rules out a separate paper.}
+\newcommand{\RulesAuditTextLower}{档位按默认设置算一次，按调参后算一次，取较低的一档}
+\newcommand{\RulesAuditOriginLower}{Base,121,10910,75,f3d6dbc3cf2038b5e724993546e3135914aef5b0a617cf81e2be71777133e80b}
+\newcommand{\RulesAuditEnglishLower}{Keep the lower of the two grades.}
+\newcommand{\RulesAuditTextNominate}{种子 0 的 G 臂点估计 AUC 最高的两个候选对手}
+\newcommand{\RulesAuditOriginNominate}{Base,226,18941,59,09e52dd361f6b111e1956467cb2654db89b32afd75e558739ce88cbd7bafc841}
+\newcommand{\RulesAuditEnglishNominate}{Nominate the top two by default test AUC in the specified arm and seed.}
+\newcommand{\RulesAuditTextValidate}{按第 0 折验证 AUC 选配置（G 臂的验证行，全部在 T 之前）}
+\newcommand{\RulesAuditOriginValidate}{Base,228,19210,76,d8c8c8bb31000514a31ce3db9c52adecf7bca214b52039566f709c1d718df549}
+\newcommand{\RulesAuditEnglishValidate}{Select the grid setting on pre-cutoff validation rows of fold zero.}
+\newcommand{\RulesAuditTextRest}{用选中的配置跑第 1–4 折}
+\newcommand{\RulesAuditOriginRest}{Base,229,19306,34,ce65ab9a4d2aec1fb30f77400e0fd82387fde6e3979f4bb71f770a5cd2587c30}
+\newcommand{\RulesAuditEnglishRest}{Use that setting on the remaining folds.}
+\newcommand{\RulesAuditTextGrid}{其他深度模型若进入前两名：同样的学习率 × dropout 网格}
+\newcommand{\RulesAuditOriginGrid}{Base,235,19920,75,b5d58f5dd6052aa635f129ee279799ea9b5304a20b074e799f2042524bc2a25e}
+\newcommand{\RulesAuditEnglishGrid}{Other deep nominees require the same grid.}
+\newcommand{\RulesAuditTextComplete}{主比较中格子完整、种子 0 点估计 AUC 最高的两个}
+\newcommand{\RulesAuditOriginComplete}{Fallback,86,7684,65,f29fc0cf809f2207b101d2c79f0e304e9df3c520141af35f89fabcbe3065e4d2}
+\newcommand{\RulesAuditEnglishComplete}{Select the two highest complete default entries within the relevant panel.}
+\newcommand{\RulesAuditTextKeep}{其他模型进入前两名时，若还没有经追加登记的调参版本，就用默认版本，并在输出中注明}
+\newcommand{\RulesAuditOriginKeep}{Fallback,89,8019,120,d2c39f6e946b7c4feadea9155d5c9e496a6c5e083f1676b521f984e22637ea93}
+\newcommand{\RulesAuditEnglishKeep}{Keep and flag a default if an additional nominee lacks a registered tuned version.}
+\newcommand{\RulesAuditTextBudget}{共 12 组，按验证 AUC 选}
+\newcommand{\RulesAuditOriginBudget}{Fallback,97,9184,30,4e76f5b9ee4dd85f257697a5bb9ddf28a5d39d7e8695987a7c4d7eeaac54cdc4}
+\newcommand{\RulesAuditEnglishBudget}{For the corrected logistic grid choose by validation AUC among twelve settings.}
+\newcommand{\RulesAuditTextLate}{用了 C0 核验之前的探针输出}
+\newcommand{\RulesAuditOriginLate}{Strict,370,35322,37,a33a0511a308e50f90018a87f715a284046d45b32bb0c1d3947d785a85b9efa5}
+\newcommand{\RulesAuditEnglishLate}{Tree selection used outputs before the consistency check.}
+\newcommand{\RulesAuditTextOrder}{在 1.3 节第 5 步（decide）之后，运行分派器}
+\newcommand{\RulesAuditOriginOrder}{Strict,308,29662,56,1c638ccc45600582cb7e906ac994ec4eec178ca2b9187caadd9135338ee50038}
+\newcommand{\RulesAuditEnglishOrder}{Dispatch the strict comparison after the decision.}
+\newcommand{\RulesAuditTextTies}{种子 0 五折未舍入均值}
+\newcommand{\RulesAuditOriginTies}{Strict,309,29854,30,97b6b5ceffcde6724096fa54de213d17ae192a17822369ee64c533e6af6a950b}
+\newcommand{\RulesAuditEnglishTies}{Rank by the unrounded mean over folds.}
+\newcommand{\RulesAuditTextStrict}{严格版中探针或任一入围者没有实调齐，该基准 p = 1，中位数计 0}
+\newcommand{\RulesAuditOriginStrict}{Strict,317,30960,86,a73d6f715b7546840018751f117bc285d22a5603d18dcccfa71ce378b7dbb6e6}
+\newcommand{\RulesAuditEnglishStrict}{Incomplete strict tuning sets the benchmark test to one and the median contribution to zero.}
+\newcommand{\RulesAuditTextBefore}{中和头必须在任何人读取 S1 输出之前放行，否则该比较标为探索性}
+\newcommand{\RulesAuditOriginBefore}{Strict,237,23332,88,eba1a592e38c1dee948e9bf6f8cd7fdda175a3b629922bf9eca623ab1f45af83}
+\newcommand{\RulesAuditEnglishBefore}{Release the neutral head before access or mark its contrast exploratory.}
+\newcommand{\RulesAuditTextArrays}{只算逐位差；JSON 只用验证 AUC。没有算任何测试 AUC 或效应量}
+\newcommand{\RulesAuditOriginArrays}{Access,329,32191,80,87b745db64107bdacca597f1e9ed0537f8f19225fd2690bce7c41203cb728b3b}
+\newcommand{\RulesAuditEnglishArrays}{Array comparisons and validation summaries were used. No test effect was computed by those checks.}
+\newcommand{\RulesAuditTextFileBound}{第二次运行没有 Slurm 记录，它的时间范围由脚本与输出的文件时间给出}
+\newcommand{\RulesAuditOriginFileBound}{Access,325,31546,94,8a3b9b80b034c6f96a475290996045ce87055f00fcdf5d34d26b441939d215f2}
+\newcommand{\RulesAuditEnglishFileBound}{Only file times bound the second check.}
+\newcommand{\RulesAuditTextReach}{严格版中调参后的 AKT、simpleKT}
+\newcommand{\RulesAuditOriginReach}{Access,331,32532,39,04cddb6edf2c0966a8091b905901b1ee13bbb3e976cda6bcc6d6bb976f120289}
+\newcommand{\RulesAuditEnglishReach}{The exposure includes tuned opponents used again in the strict version.}
+\newcommand{\RulesAuditTextExploratory}{下列检验结果照报，但都标"探索性"，不进任何确认性说法}
+\newcommand{\RulesAuditOriginExploratory}{Access,338,33123,77,f3a7351d9d27350a743e89c6c4de17aa2077df1abcd75537e9c1cacdc7269452}
+\newcommand{\RulesAuditEnglishExploratory}{Report the dependent tests as exploratory.}
+\newcommand{\RulesAuditTextEnhanced}{以探索性名义门槛报告}
+\newcommand{\RulesAuditOriginEnhanced}{Access,333,32779,30,83d35cd8f350544b47160bcf1a4b9e06e8c3c506665fa270a5abdec124e220e5}
+\newcommand{\RulesAuditEnglishEnhanced}{The enhanced-model test is exploratory after array access.}
+\newcommand{\RulesAuditTextWordGate}{标题只依据胜数}
+\newcommand{\RulesAuditOriginWordGate}{Evidence,167,20045,21,96eee6aab94c00e25ff4b8f09aed4da3443cc6fef005a04e80ce1e31613a1945}
+\newcommand{\RulesAuditEnglishWordGate}{The title gate uses win counts.}
+\newcommand{\RulesAuditTextWordMedian}{U、T、S 没有登记的中位数门槛，只写胜数}
+\newcommand{\RulesAuditOriginWordMedian}{Evidence,167,20179,55,8eec8abdfb684bd5cea172163ea70e620f823adcdf8e172c3c498182fe8be167}
+\newcommand{\RulesAuditEnglishWordMedian}{The later wording rule asks for counts alone on these panels.}
+\newcommand{\RulesAuditTextEpoch}{和选定的停止轮次，连到分析实际读取的第 0 折测试导出}
+\newcommand{\RulesAuditOriginEpoch}{Evidence,197,25265,75,a198208a900698b257bbcf61172dddd123b4851dabb5d99ca29d1d7c8ad5cbc7}
+\newcommand{\RulesAuditEnglishEpoch}{Link the selected stopping round to the actual first-fold test export.}
+\newcommand{\RulesAuditTextGap}{测试文件比验证文件晚 0–120 秒}
+\newcommand{\RulesAuditOriginGap}{Trace,49,5812,42,db0b52e929792c593b6ad1cefad414cbc511e4106dc44f2162b17ca270da8a56}
+\newcommand{\RulesAuditEnglishGap}{The proxy permits up to two minutes between the two writes.}
+\newcommand{\RulesAuditTextWindow}{时间窗不明时照报"未知"，不判失败}
+\newcommand{\RulesAuditOriginWindow}{Trace,51,6452,47,85b146d0f140243cf7cb8243ac86a29fe150586a5e6bb6e151302f8fc6350efa}
+\newcommand{\RulesAuditEnglishWindow}{Unknown production windows are reported without automatic failure.}
+\newcommand{\RulesAuditTextTrace}{家族保留八个位置}
+\newcommand{\RulesAuditOriginTrace}{Trace,59,7696,24,d631bd8ec7dd2ec8fa619c9cae7eef5b3dce346db0634067e78c776f18f0d291}
+\newcommand{\RulesAuditEnglishTrace}{Retain all eight slots in the trace-based analysis.}
+\newcommand{\RulesAuditTextSelection}{同分时依次取较小的学习率、默认 dropout、较小的 dropout}
+\newcommand{\RulesAuditOriginSelection}{Selector,64,10086,73,aae2d3aa271fc149c07990c5792ad8c088ff5852e3cc036b5b8225981fa63d35}
+\newcommand{\RulesAuditEnglishSelection}{For strict neural ties prefer lower learning rate then default dropout then lower dropout.}
+\newcommand{\RulesAuditTextGuard}{只看元数据（Slurm 记账），不读任何作业的输出}
+\newcommand{\RulesAuditOriginGuard}{Prefilter,24,3141,63,ebf2518b37ce253297942b8f86405b4966cf7441952f0757c1c61d202007466a}
+\newcommand{\RulesAuditEnglishGuard}{The accounting prefilter uses metadata only.}
+\newcommand{\RulesAuditTextTiming}{时序：记录甲早于记录乙的两个时间}
+\newcommand{\RulesAuditOriginTiming}{Protocol,316,45911,48,681bec775637493d57c1232a578316eebbf6ad6ba6b738b223ce90d5a79b7ff6}
+\newcommand{\RulesAuditEnglishTiming}{The design record must precede both the first answer read and the first fit.}
+\newcommand{\RulesAuditTextPeople}{且评分之前没有人看过任何}
+\newcommand{\RulesAuditOriginPeople}{Protocol,316,45978,36,269b0891fec100477ef23f4da113d998f0fa6c03324968ee118a04dd453b5b35}
+\newcommand{\RulesAuditEnglishPeople}{The rule also requires no human inspection before scoring.}
+\newcommand{\RulesAuditTextScopePeople}{测试结果的汇总}
+\newcommand{\RulesAuditOriginScopePeople}{Protocol,316,46018,21,a813b198848d8f15c2f2dc8f808ff08581e254e1b838c8da09c57cc7963065c4}
+\newcommand{\RulesAuditEnglishScopePeople}{The object of the restriction is any test summary.}
+\newcommand{\RulesAuditTextEligible}{12 个模型（探针加 11 个对手）五折齐全，且在资格表中全部合格}
+\newcommand{\RulesAuditOriginEligible}{Protocol,317,46047,85,0ff0314b61e2305147aec1d088a1c072900ac57fdb8f73f19cf448d5b7bc8b70}
+\newcommand{\RulesAuditEnglishEligible}{All five folds of all twelve models must be present and eligible.}
+\newcommand{\RulesAuditTextPositive}{11 个点估计差 D\_c 全部为正}
+\newcommand{\RulesAuditOriginPositive}{Protocol,318,46208,35,9d0305fd28b41b7ca9c221cb754e17d3e456c1ee0f451e78ef329d065ea31242}
+\newcommand{\RulesAuditEnglishPositive}{All eleven point differences must be positive.}
+\newcommand{\RulesAuditTextMax}{交并检验 p\_IUT = max\_c p\_c}
+\newcommand{\RulesAuditOriginMax}{Protocol,305,44909,30,d1daabc1b6514f69b0ff9dee4d4afdd70101748f352a6d0148fcdf28d4d20409}
+\newcommand{\RulesAuditEnglishMax}{Use the maximum one-sided opponent p value.}
+\newcommand{\RulesAuditTextLevel}{登记版 p\_IUT ≤ 0.05，并且 9.1 固定版 p\_IUT ≤ 0.05}
+\newcommand{\RulesAuditOriginLevel}{Protocol,319,46260,62,4ae640ab390149ba79b99e10acdd4ccae6068d6cd9152e2775d3e32d2b468f13}
+\newcommand{\RulesAuditEnglishLevel}{Both resampling tests must pass.}
+\newcommand{\RulesAuditTextUndefined}{两种未定义抽样处理下，第 4 条都成立}
+\newcommand{\RulesAuditOriginUndefined}{Protocol,320,46337,51,90b4e7595f1a4824e9939aa5e43ebf0815e0a59801ce7fe09b6f21f8beb14431}
+\newcommand{\RulesAuditEnglishUndefined}{Both treatments of undefined draws must pass.}
+\newcommand{\RulesAuditTextPrefix}{纯前缀版不成立或不可算：主版的分数可能用到了键之后的位置，不写任何确认}
+\newcommand{\RulesAuditOriginPrefix}{Protocol,326,47594,105,ffb46fa6084dac5fb9d039f83ef41dba2676a789f9e1f409517ff17a9b339ae4}
+\newcommand{\RulesAuditEnglishPrefix}{Failure or absence of the prefix test bars confirmation.}
+\newcommand{\RulesAuditTextStrictReading}{严格版不成立或不可算，或时点未知的占比 > 0.1\%}
+\newcommand{\RulesAuditOriginStrictReading}{Protocol,325,47376,64,396d732056bd4d29f9a9fc9d95b692513603e093a2ac43e78b5cdbf6891d9c6e}
+\newcommand{\RulesAuditEnglishStrictReading}{Strict failure or excessive unknown training times preclude a pre-response claim.}
+\newcommand{\RulesAuditTextVisible}{即 h 在 r 出题时已经交卷}
+\newcommand{\RulesAuditOriginVisible}{Protocol,240,33523,33,d2df1de3b5dbe4ae2e3ce0fba29028cc92fc2925808a2aeaa432b25f476c6ad3}
+\newcommand{\RulesAuditEnglishVisible}{Earlier responses must already have been submitted at target start.}
+\newcommand{\RulesAuditTextNoTiming}{第 1 条无凭证时：只报"外部评估"、区间和局限，不写独立确认}
+\newcommand{\RulesAuditOriginNoTiming}{Protocol,335,49229,83,e84116298de6b327d77961def8ea78bcdad05c6e64e3a36ab15680a777b9c5ec}
+\newcommand{\RulesAuditEnglishNoTiming}{Without timing evidence report external evaluation only.}
+\newcommand{\RulesAuditTextParse}{任何一个开始或结束时间上两种解析不一致，6.11 就不通过}
+\newcommand{\RulesAuditOriginParse}{Parser,69,7456,77,23d5205362b9f3e87ff7df5dcfd2fa82a07a092c0fe3def4f270f3fd57b123f3}
+\newcommand{\RulesAuditEnglishParse}{A disagreement between the two time parsers fails the check.}
+\newcommand{\RulesAuditTextFilter}{(ii) > 0：不写"作答前"}
+\newcommand{\RulesAuditOriginFilter}{Filter,114,13904,28,913fca73260c0e6ce55bf38c13db9bb911edcdf9a5323602f15c1c817a04145f}
+\newcommand{\RulesAuditEnglishFilter}{Affected targets block pre-response wording.}
+\newcommand{\RulesAuditTextDepend}{按生产版本证明预测只依赖冻结拟合、合法训练供体、本人可见前缀和目标题，覆盖检索与插件特征}
+\newcommand{\RulesAuditOriginDepend}{Evidence,269,35778,132,7dd7c9a0bf6c1ba98f7744808bd2d29a5118909f5e9d20f95c5712e321b9e4d1}
+\newcommand{\RulesAuditEnglishDepend}{Show legal dependencies including retrieval and plug-in features.}
+\newcommand{\RulesAuditTextExact}{按目标对齐随机数，分数按存储精度逐键相同}
+\newcommand{\RulesAuditOriginExact}{Evidence,270,36092,60,29fc194ae14ad8c73a8d3363282db5ab082bfdafe48ea8bc4bacff5e3f42dee8}
+\newcommand{\RulesAuditEnglishExact}{Align randomness and require identical scores at saved precision.}
+\newcommand{\RulesAuditTextRank}{在每折全体合格键上保持所有正负例次序及并列，含跨人配对}
+\newcommand{\RulesAuditOriginRank}{Evidence,271,36283,81,e00dd3a6cd8cfd3b62da065d4611a8e3c2c19c2baef8b77991fb52eb26d17436}
+\newcommand{\RulesAuditEnglishRank}{Preserve all positive-negative orders and ties including between learners in every fold.}
+\newcommand{\RulesAuditTextNoProof}{在逐人确认中该比较置 p = 1}
+\newcommand{\RulesAuditOriginNoProof}{Evidence,274,36762,36,ea60e22d38304fd979ab6850749938e34d11053aa9eb2c05e0670b1dd1194e4d}
+\newcommand{\RulesAuditEnglishNoProof}{Missing required isolation proof sets the affected test to one.}
+\newcommand{\RulesAuditTextBand}{不写 95\%，不写对新学习者的覆盖}
+\newcommand{\RulesAuditOriginBand}{Evidence,275,37202,43,4bb7722f0704e02de06cf120077d8c8442d4bed818dc0144d6261e4d94f23a94}
+\newcommand{\RulesAuditEnglishBand}{A descriptive range cannot be labelled as coverage for new learners.}
+\newcommand{\RulesAuditTextBinding}{首个完成并由 T 前验证选定的权重或树、评估随机状态、尝试标识和哈希}
+\newcommand{\RulesAuditOriginBinding}{Evidence,280,38214,96,9830fa85ac587eb0a3c8b1bb26ac9e3159e77a2fe78a7434102ddd11373d5f9a}
+\newcommand{\RulesAuditEnglishBinding}{Bind the selected fit, random state, attempt identity and digest.}
+\newcommand{\RulesAuditTextPeers}{任一必需折缺证：CoKT 对比在作答前 IUT 中 p = 1}
+\newcommand{\RulesAuditOriginPeers}{Evidence,292,40126,61,16f0cc878b815eb7d78efe0fa1c4e6361bf5dbdaac26e5ffd4d9cf63a2b4165c}
+\newcommand{\RulesAuditEnglishPeers}{A missing required retrieval proof sets the strict CoKT test to one.}
+\newcommand{\RulesAuditTextSeparate}{记录顺序的结论按它自己的条件判定}
+\newcommand{\RulesAuditOriginSeparate}{Evidence,292,40220,48,00ac55e7c824a1391553d7f16e27cca5283dc0f5c8a1955be282c976c0dc99c9}
+\newcommand{\RulesAuditEnglishSeparate}{Judge the recorded-order claim separately.}
+\newcommand{\RulesAuditTextAttrition}{依赖后续有效作答而保留的候选目标数和学习者数，因短段而舍弃的候选目标数和学习者数}
+\newcommand{\RulesAuditOriginAttrition}{Evidence,310,42817,120,86fe723617330fc3c918da35f573ac7fba9cb6d1c9a7d60b2c4b0c9556e5868e}
+\newcommand{\RulesAuditEnglishAttrition}{Report future-dependent inclusions and short-segment exclusions for learners and targets.}
+\newcommand{\RulesAuditTextLateCounts}{逐折分别列出拟合、早停、供体表和 CoKT 同伴索引用到的迟到标签与时点未知标签}
+\newcommand{\RulesAuditOriginLateCounts}{Evidence,315,43392,108,516d1ca4f98fcd740c62dd8f6169ab9f5efabcbf56dc42ed1f0048e013c5f118}
+\newcommand{\RulesAuditEnglishLateCounts}{Report late and unknown labels by fold and role.}
+\newcommand{\RulesAuditTextTimingFlag}{代码不判时序}
+\newcommand{\RulesAuditOriginTimingFlag}{Search,136,23098,18,ee6f1680bac44a19c3d4a2345a9b8d82797de020658034f6407373104a01efe5}
+\newcommand{\RulesAuditEnglishTimingFlag}{Timing is supplied as a judgement.}
+\newcommand{\RulesAuditTextScreen}{没有任何指标数值}
+\newcommand{\RulesAuditOriginScreen}{Search,204,34487,24,4be012284ae8c426abd4ef76355e03e71c07f31c7e1c4f5505cc8422d0aca386}
+\newcommand{\RulesAuditEnglishScreen}{The inspected output reportedly displayed no metric.}
+\newcommand{\RulesAuditTextRetrospective}{这次访问已补记}
+\newcommand{\RulesAuditOriginRetrospective}{Search,205,34872,21,b1273888a93c945eb59f56d81bc8ff81f6aaf3ad3234ca3eddb798387bff1da8}
+\newcommand{\RulesAuditEnglishRetrospective}{The search was entered retrospectively.}
+\newcommand{\RulesAuditTextPriorFits}{本追加写于主比较首读之后}
+\newcommand{\RulesAuditOriginPriorFits}{Search,233,38186,36,6c020a37f00b0406f17d5798f68479dc672a8734e09a4509f77959ca2006d569}
+\newcommand{\RulesAuditEnglishPriorFits}{This amendment followed the main analysis.}
+\newcommand{\RulesAuditTextCPU}{实际只在完整探针的评分入口运行过}
+\newcommand{\RulesAuditOriginCPU}{Search,158,27355,48,69b546342c49a5c71b003dbab83bd25fbf25373d9e396e5ceea7f2c1e928a5e0}
+\newcommand{\RulesAuditEnglishCPU}{The cited cross-learner check ran at the full-tree entry point only.}
+\newcommand{\RulesAuditTextRandom}{不证明单独成批时分数不变}
+\newcommand{\RulesAuditOriginRandom}{Search,163,28542,36,84a1d3466f12b08abf44039e8f1f83e69ad235173628fc696db8679d17787441}
+\newcommand{\RulesAuditEnglishRandom}{The fixed-stream check does not establish identical scores in isolation.}
+\newcommand{\RulesAuditTextHardware}{设计矩阵仍须与保存的逐位相同，不引入任何容差}
+\newcommand{\RulesAuditOriginHardware}{Hardware,15,1939,66,93e281f00d7a2ff3eb5d15bfa9ab8331c5c6587fe1953ca66ea817f95fda64bd}
+\newcommand{\RulesAuditEnglishHardware}{Reconstruction still requires bitwise equality.}
+\newcommand{\RulesAuditTextChange}{批形状固定（批大小和目标行在批中的位置都不变）}
+\newcommand{\RulesAuditOriginChange}{Isolation,29,4581,69,0be2f1036b35be8f7167ca9c6b1be03015d016e2ef477676a27622f1efc9c80a}
+\newcommand{\RulesAuditEnglishChange}{Hold batch size and target position fixed.}
+\newcommand{\RulesAuditTextReplaceAll}{同一批中所有其他行整行换成别的行}
+\newcommand{\RulesAuditOriginReplaceAll}{Isolation,29,4653,48,115800c8e5723a550cb813c6899c64889630a9d4d0b69b422c0ac5a2cf3b68fa}
+\newcommand{\RulesAuditEnglishReplaceAll}{Replace all other rows in full.}
+\newcommand{\RulesAuditTextAcross}{批中有其他行的每个目标，都必须做替换 1（换成本批之外的行），并且分数逐位不变}
+\newcommand{\RulesAuditOriginAcross}{Isolation,38,5656,113,68f2ebb866d313b135dd8f0bf6a198694c5ee9b3a86c3b1fbb5d83707bf38951}
+\newcommand{\RulesAuditEnglishAcross}{Every target with neighbours requires an unchanged cross-batch replacement.}
+\newcommand{\RulesAuditTextWithin}{至少有一种同批替换（2 或 3）用上，并且不变}
+\newcommand{\RulesAuditOriginWithin}{Isolation,39,5869,61,dcd87fcf5ffd216d4d40f0f6bedab437bff06bf8d5a2d1658d7f7e83512e709c}
+\newcommand{\RulesAuditEnglishWithin}{Also require an unchanged within-batch replacement.}
+\newcommand{\RulesAuditTextMasks}{每个目标的掩码和分数都与原批逐位相同}
+\newcommand{\RulesAuditOriginMasks}{Isolation,40,5965,54,5161d0da822a07a12291dc92c692af3edbfdab5ef0a1902a2a66157536ca104b}
+\newcommand{\RulesAuditEnglishMasks}{All masks and scores must remain bitwise identical.}
+\newcommand{\RulesAuditTextSingle}{测试集只有一批、批外没有行可用时，该格判"未证"}
+\newcommand{\RulesAuditOriginSingle}{Isolation,38,5772,68,3a1399246546dee5b7782461d1dca0e71d3646159eb24607b487112ba6bc3b6b}
+\newcommand{\RulesAuditEnglishSingle}{A single batch cannot provide this evidence.}
+\newcommand{\RulesAuditTextScope}{只有 replay 未证的非 IEKT 神经格才看 isoaudit 记录}
+\newcommand{\RulesAuditOriginScope}{Isolation,72,11531,63,b2781453efd567fd83ce6cb9cfd155db21257cbcc9094ad2d7db18703e694ea6}
+\newcommand{\RulesAuditEnglishScope}{Only previously unsupported non-IEKT neural cells use the added check.}
+\newcommand{\RulesAuditTextFlag}{资格（eligible）与隔离无关}
+\newcommand{\RulesAuditOriginFlag}{Isolation,73,11600,35,f778e53e8b69d7cbba4edad4f1d2e4a10a113fff6baaeffc977faef9c4d0ed39}
+\newcommand{\RulesAuditEnglishFlag}{Base eligibility and isolation evidence are separate.}
+\newcommand{\RulesAuditTextNoChange}{CoKT 在严格版中记 p = 1}
+\newcommand{\RulesAuditOriginNoChange}{Isolation,70,11389,29,0e6a05d68fad7bc2d1591b8a132357115b8d133b9bbe365c4be46eb76648d1df}
+\newcommand{\RulesAuditEnglishNoChange}{The strict CoKT penalty remains in force.}
+\newcommand{\RulesAuditTextDiagnosed}{判据的修改来自诊断}
+\newcommand{\RulesAuditOriginDiagnosed}{Isolation,162,23302,27,2ec0f065d23a5233e2ac0140b9d34822b0ee40940fa759b76f64bfca3f8ef52b}
+\newcommand{\RulesAuditEnglishDiagnosed}{The criterion changed in response to a diagnostic.}
+\newcommand{\RulesAuditTextKeyCheck}{合批账本与拟合账本键相同}
+\newcommand{\RulesAuditOriginKeyCheck}{Isolation,84,12644,36,03fd56dc2c1dc30054c4345350b74958d2c9999cc03d0e6d8e800a7ba7c64f19}
+\newcommand{\RulesAuditEnglishKeyCheck}{Batched replay must also match the original ledger keys.}
+\newcommand{\RulesAuditTextCompute}{重放卡型与拟合卡型相同}
+\newcommand{\RulesAuditOriginCompute}{Isolation,81,12424,33,ebd5c0884918d1ff4775d9fbb9061e1e61c61bcf86de8dcbc73e609e053b16a9}
+\newcommand{\RulesAuditEnglishCompute}{The replay device type must match the fitting device.}
+\newcommand{\RulesAuditTextManual}{时序凭证成立}
+\newcommand{\RulesAuditOriginManual}{Search,205,34819,18,6199791d63f8474142f4b8151c4c2234888e478fd0efb6868fe75fa8fa5c79ec}
+\newcommand{\RulesAuditEnglishManual}{The internal timing judgement was affirmative.}
+\newcommand{\RulesAuditTextAge}{拟合和冻结都早于本追加}
+\newcommand{\RulesAuditOriginAge}{Search,233,38249,33,2fd57fabd671f20b320fc4fca418368706c63e6730bae67b85667571d1eaed70}
+\newcommand{\RulesAuditEnglishAge}{Fitting and freezing preceded this amendment.}
+\newcommand{\RulesAuditTextNoTolerance}{不用任何容差}
+\newcommand{\RulesAuditOriginNoTolerance}{Isolation,41,6027,18,b2958580baadd9c77ddee02ddd3e8b5854b0ea2c42ac86e1a906c371b5322ccc}
+\newcommand{\RulesAuditEnglishNoTolerance}{No tolerance is allowed for the perturbation test.}
+\newcommand{\RulesAuditTextBaseRun}{原批重算两次逐位相同}
+\newcommand{\RulesAuditOriginBaseRun}{Isolation,36,5525,30,05b8a8fa6b07d64cd942b3c947a69ee0046e364f769bacb118df4b2eeb51d990}
+\newcommand{\RulesAuditEnglishBaseRun}{Two original batch replays must be identical.}
+\newcommand{\RulesAuditTextRetry}{该格不选，严格版记缺}
+\newcommand{\RulesAuditOriginRetry}{Selector,63,9969,30,28356f15d08add625220024ee98008c4ccd64effc1ba6bf7a1488f7dc8658e83}
+\newcommand{\RulesAuditEnglishRetry}{Do not select an incomplete strict grid.}
+\newcommand{\RulesAuditTextConsult}{恰有一个未失败的生产记录}
+\newcommand{\RulesAuditOriginConsult}{Trace,50,6028,36,3a7e0918950bb9bef877f6f8d6e7f2862515bb8d1a76e0975c61c9029d7c2fa6}
+\newcommand{\RulesAuditEnglishConsult}{The file pair needs a unique successful producer.}
+\newcommand{\RulesAuditTextOriginalCut}{两个文件都不晚于截点 2026-12-12 15:29:00 EST}
+\newcommand{\RulesAuditOriginOriginalCut}{Trace,52,6512,54,8e9b609cad321055cf6dc93693101c09cdc9f402a4757ef41d3c167e96ee9906}
+\newcommand{\RulesAuditEnglishOriginalCut}{For the original grid impose the stated file deadline.}
+\newcommand{\RulesAuditTextEffect}{家族保留八个位置，重算 8 项 Holm 与中位数}
+\newcommand{\RulesAuditOriginEffect}{Evidence,200,25844,57,0325015519f158345a802387ecc8f0ed7145fa556245b51535d15135db7354ad}
+\newcommand{\RulesAuditEnglishEffect}{After applying trace exclusions recompute Holm and the median with all eight slots.}
+\newcommand{\RulesAuditTextOldPass}{已有证据优先}
+\newcommand{\RulesAuditOriginOldPass}{Isolation,72,11464,18,c6de929c7f3a4b1d3bf93b2b5d52a93f662f6b8e33c7841b6807bbf52d6df326}
+\newcommand{\RulesAuditEnglishOldPass}{Earlier proof takes priority.}
+\newcommand{\RulesAuditTextShift}{设计矩阵重建在与该折拟合同型号的 CPU 上运行}
+\newcommand{\RulesAuditOriginShift}{Hardware,16,2012,62,471287a330ad0985a391053e1e9e9fc581812dbfc4a3da24ec465d25bb26977b}
+\newcommand{\RulesAuditEnglishShift}{Rebuild on the same CPU model as the fit.}
+\newcommand{\RulesAuditTextEarlier}{只拟合 6 组}
+\newcommand{\RulesAuditOriginEarlier}{Fallback,96,8901,15,4508849b161e27c04c644a58a0b45aae3e1872559e4beefd74a5beec5aa15f6e}
+\newcommand{\RulesAuditEnglishEarlier}{The original logistic search used six settings.}
+\newcommand{\RulesAuditTextFull}{Best-LR+ 全网格每折在验证折上自行 12 选 1}
+\newcommand{\RulesAuditOriginFull}{Evidence,196,24913,54,f83656d52de83a8accaa9dfb9fd1c2058164c5be7ff79e1965d7a97bc3ffa510}
+\newcommand{\RulesAuditEnglishFull}{The separate logistic grid selects within each validation fold.}
+\newcommand{\RulesAuditTextRecordedOnly}{不写"作答前"}
+\newcommand{\RulesAuditOriginRecordedOnly}{Protocol,325,47520,17,81165a1e341499153ead476c8561a6c6e9d4b8f6ada69290d0df459f9086aae4}
+\newcommand{\RulesAuditEnglishRecordedOnly}{When only the recorded-order conditions hold, restrict the claim accordingly.}
+\newcommand{\RulesAuditTextUsed}{晚于 14:10、14:16 的两次读取}
+\newcommand{\RulesAuditOriginUsed}{Access,344,33955,36,a0ac7a68f28db28f1afa091b4fe79dd1bd4f708d5e07133a82314d6118a24505}
+\newcommand{\RulesAuditEnglishUsed}{The recorded plan followed both reads.}
+\newcommand{\RulesAuditTextGuarded}{有未证路径 → 报所评队列上观测的差}
+\newcommand{\RulesAuditOriginGuarded}{Evidence,275,37074,50,68fdd6d1fc100c676306da1dfda0310797616e3b8512afbb1e1dc0af6b5d732d}
+\newcommand{\RulesAuditEnglishGuarded}{Retain the observed difference on the evaluated cohort when proof is missing.}
+\newcommand{\RulesAuditEdgeBase}{embedded|0bf07272c937e63ee410c82838492b03c74a6f730f9c01e4c359eba8032b51c2|Evidence,23,3316,64,aaaecc8c72848ed3ca42ecbedd92a9e2bd9eadce3351ef46a44dbec78b2016a1}
+\newcommand{\RulesAuditEdgeFallback}{embedded|80cdfe1eb24b069520a164d19f52bf3ff257acfd4ad0b38b1a261866644d1fff|Evidence,24,3443,64,c562495bcc5f660c349a251d29540f466926aeabdc7566518234fa5dc52769ce}
+\newcommand{\RulesAuditEdgeStrict}{embedded|55d140ca404f6051a022d94ebdf00a32594b0a6746c0b24435ece6e82a3f9d55|Evidence,26,3697,64,7ea8df3a24abefc5a4aa9245ecebe3cf85879139bcef7c18d6942876cb9d395c}
+\newcommand{\RulesAuditEdgeAccess}{embedded|2828d0f20410df2bc84bf216402b69d5fed1ac168713415e67bcd9867dd4ae64|Evidence,29,4129,64,bf99edb0803f5a76b6756df7469273525b0bb1579dd2601d8fb7a1c1aaeb3025}
+\newcommand{\RulesAuditEdgeProtocol}{embedded|2c5a98e35c5b7b15f1d7afadce9d1d7e035e608285dc7af5a47442dfff895062|Evidence,30,4265,64,6b752923fe4fb48abdd7af9dbb0ce9aeb40a7a7e9b6d4efea543e3179dacd29d}
+\newcommand{\RulesAuditEdgeParser}{embedded|b1cde6ea394b02ee45beea13200235b65b9d610e0eef022f9b8ba0d58e8c4685|Evidence,31,4402,64,bab2df82de50949264361f4769ec8207ade4af5757b1fbd45cb81ef296c574cb}
+\newcommand{\RulesAuditEdgeFilter}{embedded|380f61b2c711b357684310f0a7475797737979bf952222dd6a7325af6487c78c|Evidence,33,4663,64,fa571412d77d9121ed82fa2476a522279c556463fc7fc6fdc144975169322369}
+\newcommand{\RulesAuditEdgeEvidence}{listed|17b35da74343e014b5c15246e0264552552a802107842863c9a746337c8aea6a|ListEvidence,3,164,64,feb72681395ad5aab4af55f1b6aa629daf98872a965d6b2b0852ef99b71ac614}
+\newcommand{\RulesAuditEdgeTrace}{listed|25481308acc83e0a1e3326b5aa86d6e0fa9ff4ab57f19df8186f200090cfb684|ListTrace,3,164,64,f7804039f504e2e10bb61d32efd849d710ab59b8a3a4cfea4b83d9787336ae8d}
+\newcommand{\RulesAuditEdgeSelector}{listed|156f052a1e7231b0dd3f6cefdc7e5a9bd7986092238f97c608a05b9ce450740c|ListSelector,3,164,64,331f288e9997551aa4c61d17415889d806e7826e673f3830285cd9b4829182ce}
+\newcommand{\RulesAuditEdgePrefilter}{listed|2dd758dde8d7c5924d9778c2ba621fb00bec7c9b4bffda116cb5b2e890718982|ListPrefilter,3,164,64,5c4b30bdac17da537d89c71517769e6d5369d8410db84aa5996597889ff4c8f8}
+\newcommand{\RulesAuditEdgeSearch}{listed|6778bb4395376e5c56fe3b9d52cfa13bdde126a0f0f8b3496cf2d933fcf38ac6|ListSearch,2,122,64,3a553264c6f3bcf5285170a2df23baeea9481dedb8b4bb96a09fc3d5e090a6df}
+\newcommand{\RulesAuditEdgeHardware}{listed|49acd8bdbc1ce4440fdae045875734a6c3f30ac1fe91b11c2a840ac9a6e19ed6|ListHardware,2,89,64,41da5df22569ea78b1487ae2b3972b057d0926f21c9cd39915dabdac7ad7e948}
+\newcommand{\RulesAuditEdgeIsolation}{listed|a1a73515bf8cbcf77bd8192c8f67136bb778c6c1f4803a1ab8fa779df25576f7|ListIsolation,2,153,64,5602b289ed6016102268185de004a46a319bc8459a7a8a08df6d97bdcc58bf68}
+\newcommand{\RulesAuditEdgeAnalysis}{input|663049096b5d2c6433793d610a5df7cad2c46f35003aa5d87bda3f76cd2718e8|ListAnalysis,3,307,64,cda361d0f25aa2dd74c9093b56122ae80daa84db83d0f920c05d165cf9f6611f}
+\newcommand{\RulesAuditEdgeRetuning}{input|c13c52113dec5863775ee6fad3fd160a85eab571d1fbbbb662518a38acd40bb1|ListRetuning,3,490,64,7b645d8a5dba020d16c7047f5d136fe14862fa33d49a88b553f21d0953350705}
+\newcommand{\RulesAuditMarkBase}{2026-12-11 00:23:54|Times,16,1321,19,283aef5384e893d1387103b2bd1f3b3e4b299cf4220e8ac1e6a35eefeca73291|2026-12-13 19:12:45|Clock,81,3367,8,48a9c0d65d5819d976797ecfd104a50a11e988ad8c53bfd691139ca3771b59d4}
+\newcommand{\RulesAuditMarkFallback}{2026-12-11 00:53:30|Times,1,0,19,25d6e642d25dbd9ef23aae720ace389b6a9378c68485af16b6ef243487e0bf68|2026-12-13 19:12:45|Clock,81,3367,8,48a9c0d65d5819d976797ecfd104a50a11e988ad8c53bfd691139ca3771b59d4}
+\newcommand{\RulesAuditMarkStrict}{2026-12-12 15:29:00|Times,5,362,19,d4564ea0afb76272a5e229aa48ff9bfb163840c2b06db31ece24896a008640a3|2026-12-13 19:12:45|Clock,81,3367,8,48a9c0d65d5819d976797ecfd104a50a11e988ad8c53bfd691139ca3771b59d4}
+\newcommand{\RulesAuditMarkAccess}{2026-12-12 19:18:57|Times,6,448,19,dc9077f6006bd3883c59444f002f85820e6b9aa2f9ea483058bc81c151a29ee9|2026-12-13 19:12:45|Clock,81,3367,8,48a9c0d65d5819d976797ecfd104a50a11e988ad8c53bfd691139ca3771b59d4}
+\newcommand{\RulesAuditMarkProtocol}{2026-12-12 19:19:27|Times,4,267,19,04ef456d21ab1320f9f341ceafb4c585742d64ff84078cec47c662f8a0a85f86|2026-12-13 19:12:45|Clock,81,3367,8,48a9c0d65d5819d976797ecfd104a50a11e988ad8c53bfd691139ca3771b59d4}
+\newcommand{\RulesAuditMarkParser}{2026-12-12 20:00:55|Times,3,171,19,f485c96408a3f7fa78c1adf943a5ff894f8a207ccaff989a60edfe233224f852|2026-12-13 19:12:45|Clock,81,3367,8,48a9c0d65d5819d976797ecfd104a50a11e988ad8c53bfd691139ca3771b59d4}
+\newcommand{\RulesAuditMarkFilter}{2026-12-12 23:36:20|Times,8,627,19,e9804a02adc0e8bada547cb9939683108063dc8f66ef1da7f301f310febe6242|2026-12-13 19:12:45|Clock,81,3367,8,48a9c0d65d5819d976797ecfd104a50a11e988ad8c53bfd691139ca3771b59d4}
+\newcommand{\RulesAuditMarkEvidence}{2026-12-13 19:12:43|Times,9,714,19,9e550397d1733f736a16aabb417e3df964c1cf3ca9af66948a9002645cef215a|2026-12-13 19:12:45|Clock,81,3367,8,48a9c0d65d5819d976797ecfd104a50a11e988ad8c53bfd691139ca3771b59d4}
+\newcommand{\RulesAuditMarkTrace}{2026-12-14 00:26:41|Times,10,801,19,bc266cecc5dcc717e4f23140dab7c75f24fd9f4b70d17e83d249409e0e690b4e|2026-12-14 00:26:43|Clock,85,3607,8,7f88e32187093519261a590148d5a2adafed83b56ff5592363d6eeb905362ad0}
+\newcommand{\RulesAuditMarkSelector}{2026-12-14 00:46:04|Times,11,888,19,bcb162ee3b6cc7dd3210b94c1d2584a8ff36bbb5a422e3bcc1c9c69951c12689|2026-12-14 00:46:06|Clock,89,3843,8,df5a0f81247b61d09f5e6fad53e41d4aae74189e8d97e9d5e03fd5560315f2cf}
+\newcommand{\RulesAuditMarkPrefilter}{2026-12-14 00:50:19|Times,12,975,19,d4ddf6769beaf934cb132dbfe0f5507b7a746bd665abcb619f6f6e4e3e284804|2026-12-14 00:50:21|Clock,93,4073,8,5aa9137c219fda87a8f9982245314fd260d0372d42addd1deaa6ea635dae8c03}
+\newcommand{\RulesAuditMarkSearch}{2026-12-14 05:26:39|Times,13,1061,19,65db5f352f1f17d1a976235d7f4528bc4e650377b96fc8e785082280c02fb39e|2026-12-14 05:26:43|Clock,97,4308,8,b162cb7c3c19148e64d1f89d2a00e88d862d4216471f72d805f60505b47f930f}
+\newcommand{\RulesAuditMarkHardware}{2026-12-14 06:04:36|Times,14,1148,19,4e02af6ed5e5cbe2f9f8d5b42e7450a12375b297ceb0ad3b9dcf13b67d53b452|2026-12-14 06:04:40|Clock,101,4542,8,de167cf0841eea5be9bd60951084a83afdd9991b00b8689b83b8efe253b096bc}
+\newcommand{\RulesAuditMarkIsolation}{2026-12-15 00:15:08|Times,15,1234,19,63821eb2211133a19678bae39805d652a934f7fc47dbab7f28a0f970202f7fbc|2026-12-15 00:15:12|Clock,105,4772,8,6a105934389f7019587be47d9a3c7ee09ffd0c6f34e50b268a85b3e41ba1519c}
+\newcommand{\RulesAuditCoverageNetworks}{primary|AKT,DKT,DTransformer,qDKT,qdktb,SAKT,simpleKT,sparseKT|FirstA,LastB|base-pass|missing|reported-complete|separate|FoldGroup|Disclosure@10}
+\newcommand{\RulesAuditCoveragePeersEarly}{primary|CoKT|FirstA,FirstB|base-pass|outside-missing-set|reported-complete|strict-failed|FoldPeers|Disclosure@10,Paper@457}
+\newcommand{\RulesAuditCoveragePeersLate}{primary|CoKT|LastA,LastB|base-pass|missing|reported-complete|strict-failed|FoldPeers|Disclosure@10,Paper@457}
+\newcommand{\RulesAuditCoverageOther}{primary|Tree,Best-LR+,IEKT|FirstA,LastB|base-pass|outside-missing-set|reported-complete|separate|FoldOther|Disclosure@10,Paper@448}
+\newcommand{\RulesAuditCoverageHeads}{auxiliary|additional AKT heads|FirstA,LastB|base-pass|missing|not-specified-here|separate|FoldOther|Disclosure@10}
+\newcommand{\RulesAuditCaseDevelopment}{planned|Launch,Smoke,Prior|Reused,Pairs,Added,LaunchOne,LaunchTwo,BaseDay,BaseTime,Median|Paper@72,Paper@277,Paper@625,Paper@628|Earlier development and ranking on the same learners informed the margin. Validation smoke scores were already visible.|The two queue releases on the base date predate the file mtime. The new pairs reuse the learners.}
+\newcommand{\RulesAuditCasePublication}{planned|Holm,Intersection,Grade,Gain,Replace,Deep,Both,Stop,Lower|GradeWins,Bench,Median,GainMin,Alpha,DefaultWins,DefaultFixed,DefaultMedian,GainWins,GainFixed|Paper@271,Paper@272,Paper@273,Paper@275,Paper@515|A requires the all-opponent win and median gates twice and the same transition-ablation gate. If A fails, B requires the deep win threshold at both settings. C stops a separate paper.|A is the recorded lower grade. The median describes this panel. The historical decision used the two-level test. Fixed-fit wins are listed separately.}
+\newcommand{\RulesAuditCaseValidation}{planned|Validate,Rest,Grid,Earlier,Budget,Full,Late|Grid,StartFold,OldGrid,DecayGrid,BaseDay,Turn,Integrity,Original|Paper@242,Paper@634,PanelText@21|Pre-cutoff validation chose tree and neural settings on the first fold. The logistic default used a smaller budget than first described. Its corrected grid selects per fold.|Initial selection preceded the bitwise check. The check passed and the original selections were rechecked. Logistic selection is outside the first-fold trace.}
+\newcommand{\RulesAuditCaseNomination}{planned|Nominate,Complete,Ties,Replace|Top,Folds,Slots,Bench|Paper@242,Paper@286,PanelText@5|Default post-cutoff test rank nominated complete opponents within the full and deep panels separately. Ties follow the registered order.|Grid selection is distinct from nomination. Inference remains conditional on the selected test ranks.}
+\newcommand{\RulesAuditCaseOriginal}{planned|Replace,Grid,Grade,Lower|AllKept,Slots,DeepKept,StrictWins,StrictFixed,StrictMedian|Paper@244,Paper@318,Paper@515|Retune both nominees and the tree. The historical substitutions did not meet this rule.|The later strict panel met the replacement and numerical gates post hoc. It did not enter the grade.}
+\newcommand{\RulesAuditCaseFallback}{amended|Keep,Complete,Budget,Lower|AllKept,Slots,DeepKept,HistoricalWins,HistoricalFixed,HistoricalMedian,FallbackTime,FallbackID|Paper@244,Paper@318,Paper@515|Retain and flag unavailable tuned versions. The historical substitutions met this revised rule.|The historical panel met the numerical gates. Its grade and the default grade entered the decision.}
+\newcommand{\RulesAuditCaseDispatch}{amended|Order,Strict,Selection,Retry|MainList,MainRun,Finish,Inspection,Dispatch,StrictList,StrictStart,TraceStart,DecisionDay,Cut,Penalty|Paper@296,Paper@647,PanelText@43,Sequence@6,Sequence@7,Sequence@8,Sequence@13|Main and strict input lists each have a separate reported timestamp. First main computation, decision completion and recorded coordinator-agent access are distinct events.|The dispatcher followed the grade. The inspection time records an agent reading the decision. First human inspection is unknown. Strict incompleteness would give a unit p value and zero median contribution.}
+\newcommand{\RulesAuditCaseTrace}{amended|Epoch,Gap,Window,Consult,OriginalCut,Trace,Effect,Guard|Original,ExtraNominees,Window,UnknownWindow,AllOut,DeepOut,TraceWins,TraceFixed,TraceMedian,TraceStamp,SelectStamp,AccountStamp,Late|Paper@323,PanelText@21,PanelText@37,Paper@600|The file gap was set after inspection. The proxy checks the pair, producer, producer window, applicable cutoff and manifest. An unknown producer window alone need not fail. The accounting prefilter followed a parse failure.|Neither panel lost a benchmark under this proxy. Failed links would remain in the family. This does not independently bind stopping rounds. A later copy check cannot certify timely verification.}
+\newcommand{\RulesAuditCaseWording}{amended|WordGate,WordMedian,Grade|UpgradeWins,UpgradeFixed,JointWins,JointFixed,HistoricalMedian,Median,TitleRead|Paper@284,Paper@285,Paper@602,PanelText@37|The fixed upgrades do not depend on test rank. The joint test takes the larger default and fixed-upgrade p before Holm. The later title rule uses counts.|The historical tuned comparison still used its median. The joint test contributes no separate median. No title choice is made here.}
+\newcommand{\RulesAuditCaseAutomated}{amended|Arrays,FileBound,Reach,Used|AccessDay,Early,Array,Parsed,PriorRuleTime,CorrectionTime|Paper@293,Paper@638,Paper@593|Plug-in and tuned AKT and simpleKT arrays were opened for differences. The second check parsed files containing test fields but used validation metrics. The later rule corrects the earlier approximate times.|The first interval is a job interval. File times alone bound the second. Neither check establishes a human score inspection or rules one out.}
+\newcommand{\RulesAuditCaseHeads}{exploratory|Before,Exploratory,Enhanced|AccessDay,Later,Released,AuxCode|Paper@293,Paper@641|The reduced head was released after the array checks. The dependent rules were recorded after access.|Full versus reduced, dependent joint tests and the enhanced all-opponent comparison remain exploratory. The exposure also applies to reuse of the tuned opponents.}
+\newcommand{\RulesAuditCaseDesign}{planned|Timing,People,ScopePeople,NoTiming|AccessDay,GateTime,AnswerTime,LockTime,Upper|Paper@158,Paper@445,Paper@680|Metadata and identifier splitting came first. The recorded design preceded the first programmatic correctness read and fitting. The earliest identified digest witness is later.|A later commitment cannot establish the earlier sequence. No human inspection before scoring is an additional condition. Without evidence only external evaluation is warranted.}
+\newcommand{\RulesAuditCaseParser}{amended|Parse,Filter|RepairTime,FilterTime,Erased,Affected|Paper@642,Paper@680,Disclosure@3|The first preparation stopped. The time-parser repair required agreement. A later filter check concerns displacement of histories by invalid responses.|The recorded excluded-row and affected-target counts were both zero. This check concerns pre-response wording.}
+\newcommand{\RulesAuditCaseSearch}{amended|TimingFlag,Screen,Retrospective,Manual,PriorFits,Age|SearchID,BoundDay,SearchWindow,Lines,DayOfFix,SearchStamp|Paper@648,Paper@680,Paper@445,Sequence@10|An automated filename search reached text containing metrics. The recorded review of the displayed output found paths, names and node counts only. The access was logged later.|The timing judgement was supplied and accepted internally after review. File access does not prove human viewing. The first actual human viewing time is unknown.}
+\newcommand{\RulesAuditCaseCriterion}{planned|Eligible,Positive,Max,Level,Undefined,Prefix,StrictReading,Visible,RecordedOnly,Filter|Models,Folds,Primary,Opponents,Alpha,Limit,Unknown|Paper@448,Disclosure@5,Outcomes@3|For recorded order require complete eligibility, positive paired differences and maximum one-sided p within threshold in recorded and prefix versions. Use both learner-plus-fold and fixed-fit draws with undefined draws dropped and counted adverse.|Pre-response language further requires strict success, the training-time limit and the invalid-answer check. The external test has its own family.}
+\newcommand{\RulesAuditCaseCoverage}{amended|Binding,CPU,Random,Hardware,Shift|HardwareStamp,DayOfFix|Paper@649,Disclosure@10,Sequence@11|Bind the fit and inputs. The CPU evidence rule cites the full-tree check across CPU paths. Matching the processor for reconstruction retained bitwise equality.|The shared check does not document a separate isolation run per CPU path. A fixed-stream answer flip for IEKT does not prove equality when batched alone.}
+\newcommand{\RulesAuditCaseOriginalIsolation}{retrospective|Depend,Exact,Rank,NoProof,Band,Guarded|Ledger,Initial,Lacking,Primary,Supported,Missing,Additional,Penalty|Disclosure@10,Paper@650|Prior to the change base checks passed. The evidence rule required a dependency proof, keyed equality or preserved orders and ties. The initial ledger lacked support in both the primary and auxiliary panels. Use FoldGroup, FoldPeers and FoldOther to inspect the fold ranges.|Affected comparisons would take a unit p value for confirmation. Only a descriptive range would be justified. This reconstruction never rescored the test.}
+\newcommand{\RulesAuditCaseRevisedIsolation}{amended|Diagnosed,Scope,OldPass,Change,ReplaceAll,Across,Within,Masks,Single,BaseRun,NoTolerance,KeyCheck,Compute,Flag|ScoreDay,Revision,ChangeTime,ListTime,ScoreTime,Primary,Missing,Additional|Disclosure@10,Paper@650,Paper@457,Sequence@14,Sequence@15|After diagnosis and before scoring the rule admitted fixed-shape replacements on previously unsupported non-IEKT neural paths. Every target with neighbours needs outside-batch and at least one within-batch replacement. A single batch is insufficient.|The paper reports full primary isolation and binding. See FoldGroup, FoldPeers and FoldOther for the corresponding ranges. Base eligibility stays separate. The evidence permits the interval label but supplies no retrieval guarantee or numerical confirmation.}
+\newcommand{\RulesAuditCaseFoldGroup}{retrospective|Flag,Scope,Change|FirstA,LastB,Folds,Missing,Primary|Disclosure@10,Paper@650|AKT, DKT, DTransformer, qDKT, qdktb, SAKT, simpleKT and sparseKT lacked initial isolation evidence in every fold.|They are covered by the reported final primary-panel evidence. No separate per-fold measurement is reconstructed.}
+\newcommand{\RulesAuditCaseFoldPeers}{retrospective|Flag,Scope,Peers,NoChange|FirstA,FirstB,LastA,LastB,Folds|Disclosure@10,Paper@457|CoKT lacked initial isolation evidence only on the final two folds. The earlier folds were supported.|The final primary summary covers all CoKT folds for isolation. Strict retrieval failed in every fold.}
+\newcommand{\RulesAuditCaseFoldOther}{retrospective|Flag,OldPass,Random,CPU|FirstA,LastB,Folds,Additional|Disclosure@10,Paper@448|Tree, Best-LR+ and IEKT are outside the initial missing primary group. Both additional AKT heads lacked evidence across all folds.|The final primary summary covers the primary models. It cannot certify a per-cell amended auxiliary ledger.}
+\newcommand{\RulesAuditCaseRecorded}{scored|Positive,Max,Level,Undefined,Separate|LogLead,LogT,LogF,Alpha,Scored,Targets|Outcomes@3,Outcomes@9,Outcomes@16|Smallest difference versus IEKT in AUC points. Both treatments of undefined draws agreed.|Positive recorded lead. Both tests exceed the threshold. No confirmation.}
+\newcommand{\RulesAuditCasePrefix}{scored|Positive,Max,Level,Undefined,Prefix|PrefixLead,PrefixT,PrefixF,Alpha,Scored,Targets|Outcomes@3,Outcomes@10,Outcomes@16|Smallest difference versus IEKT in AUC points. Both treatments of undefined draws agreed.|Positive pure-prefix lead. Both tests exceed the threshold. No confirmation.}
+\newcommand{\RulesAuditCaseStrict}{scored|Peers,NoChange,Separate|VisibleLead,VisibleTRaw,VisibleFRaw,VisibleT,VisibleF,Alpha,Folds|Outcomes@3,Outcomes@11,Outcomes@16,Paper@457|Strict CoKT reused stored peers. The visible-history reference failed the order check in every fold. Even the unpenalised tests exceeded the threshold.|The prescribed penalty applies to the strict intersection-union test alone. Neither future-response use nor a score change follows from the mismatch.}
+\newcommand{\RulesAuditCaseFlow}{retrospective|Attrition,Filter|Rows,OutsideRows,Outside,InsideRows,Inside,Train,Test,Scored,Targets|Paper@158,Disclosure@3,Disclosure@7,Outcomes@16|Read transactions, exclusions outside the list, remaining rows and learners, then training-validation and test learners. Target counts are fold means and learners a union.|The common ordered-key digest and totals support no net target loss. They do not identify unchanged histories or individual mappings.}
+\newcommand{\RulesAuditCaseMissing}{unavailable|Attrition,LateCounts,Visible,Filter|Test,Scored,Targets,Unknown,Limit|Disclosure@3,Disclosure@5,Disclosure@7|Missing are stepwise learner and event losses, future-dependent retention, short segments, block starts and separate masking or cutoff losses.|No fold-by-role late or unknown counts, cutoff shifts, shortened histories or reason-specific removals can be recovered from those totals. No zero is imputed.}
+\fi

@@ -1,0 +1,158 @@
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+%
+\providecommand{\McAuditPad}{2pt}
+%
+\providecommand{\McAuditAssist}{AS09}
+%
+\providecommand{\McAuditDraws}{2{,}000}
+%
+\providecommand{\McAuditSides}{2}
+%
+\providecommand{\McAuditBudget}{4{,}624}
+%
+\providecommand{\McAuditLevel}{95\%}
+%
+\providecommand{\McAuditAlpha}{.05}
+%
+\providecommand{\McAuditOldAlpha}{.04}
+%
+\providecommand{\McAuditNewAlpha}{.01}
+%
+\providecommand{\McAuditFreshBudget}{16}
+%
+\providecommand{\McAuditMore}{49{,}999}
+%
+\providecommand{\McAuditDefined}{Every draw was defined under both procedures. Dropping undefined draws and counting them as adverse therefore agreed.}
+%
+\providecommand{\McAuditN}{8}
+%
+\providecommand{\McAuditDirectN}{6}
+%
+\providecommand{\McAuditAllN}{11}
+%
+\providecommand{\McAuditAllRanks}{4 and 1{,}997}
+%
+\providecommand{\McAuditAllMedian}{1.26}
+%
+\providecommand{\McAuditDeepN}{10}
+%
+\providecommand{\McAuditDeepRanks}{5 and 1{,}996}
+%
+\providecommand{\McAuditDeepMedian}{1.71}
+%
+\providecommand{\McAuditExpected}{4.55}
+%
+\providecommand{\McAuditBracket}{1--10}
+%
+\providecommand{\McAuditEdTail}{[.000012, .002783]}
+%
+\providecommand{\McAuditCut}{.002273}
+%
+\providecommand{\McAuditBandA}{AS17 & CoKT & $2.57$ & $[1.76, 3.13]$ & $[2.16, 2.93]$ & $[2.07, 3.04]$ & $2.57$ & $[1.76, 3.09]$}
+%
+\providecommand{\McAuditBandB}{ALG05 & Best-LR+ & $1.87$ & $[1.44, 2.30]$ & $[1.61, 2.14]$ & $[1.59, 2.15]$ & $2.02$ & $[1.64, 2.39]$}
+%
+\providecommand{\McAuditBandC}{AS09 & Best-LR+ & $-0.01$ & $[-1.04, 1.21]$ & $[-0.73, 0.85]$ & $[-0.75, 0.88]$ & $0.25$ & $[-0.64, 1.42]$}
+%
+\providecommand{\McAuditBandD}{NIPS34 & CoKT & $1.05$ & $[0.80, 1.30]$ & $[0.89, 1.21]$ & $[0.81, 1.29]$ & $1.05$ & $[0.82, 1.29]$}
+%
+\providecommand{\McAuditBandE}{EdNet & Best-LR+ & $0.72$ & $[0.04, 1.18]$ & $[0.23, 1.02]$ & $[0.23, 1.04]$ & $1.39$ & $[0.77, 2.02]$}
+%
+\providecommand{\McAuditBandF}{AS12 & simpleKT & $1.10$ & $[0.89, 1.31]$ & $[0.96, 1.25]$ & $[0.92, 1.30]$ & $1.10$ & $[0.89, 1.31]$}
+%
+\providecommand{\McAuditBandG}{BRI06 & Best-LR+ & $2.36$ & $[1.89, 2.79]$ & $[2.04, 2.66]$ & $[2.04, 2.68]$ & $2.70$ & $[2.33, 3.04]$}
+%
+\providecommand{\McAuditBandH}{XES & Best-LR+ & $1.41$ & $[1.22, 1.62]$ & $[1.28, 1.54]$ & $[1.22, 1.62]$ & $3.42$ & $[3.18, 3.66]$}
+%
+\providecommand{\McAuditVectorA}{2,0,0,1030,0,1,0,0,0,-1,-1,-1}
+%
+\providecommand{\McAuditTailA}{AS09 full & F & 1030 & [.4928, .5372] & .5152 & [.4656, .5642] & --- & --- & ---}
+%
+\providecommand{\McAuditVectorB}{2,0,0,1032,0,1,0,0,0,-1,-1,-1}
+%
+\providecommand{\McAuditTailB}{ & T & 1032 & [.4938, .5382] & .5162 & [.4665, .5652] & --- & --- & ---}
+%
+\providecommand{\McAuditVectorC}{2,0,0,471,0,0,0,0,0,-1,-1,-1}
+%
+\providecommand{\McAuditTailC}{AS09 deep & F & 471 & [.2170, .2548] & .2359 & [.1953, .2792] & --- & --- & ---}
+%
+\providecommand{\McAuditVectorD}{2,0,0,491,0,0,0,0,0,-1,-1,-1}
+%
+\providecommand{\McAuditTailD}{ & T & 491 & [.2267, .2650] & .2459 & [.2046, .2897] & --- & --- & ---}
+%
+\providecommand{\McAuditVectorE}{7,0,0,1951,0,1,0,0,0,0,0,0}
+%
+\providecommand{\McAuditTailE}{XES joint & F & 0 & [0, .0019] & .0040 & [0, .0484] & 0 & .0040 & [0, .0493]}
+%
+\providecommand{\McAuditVectorF}{7,0,0,1896,0,1,0,0,70,70,0,1500}
+%
+\providecommand{\McAuditTailF}{ & T & 70 & [.0273, .0441] & .0710 & [.0393, .1131] & 1500 & .0600 & [.0549, .0654]}
+%
+\providecommand{\McAuditVectorG}{4,0,379,869,0,28,0,1478,0,28,0,685}
+%
+\providecommand{\McAuditTailG}{EdNet restricted & F & 28 & [.0093, .0202] & .0580 & [.0210, .1172] & 685 & .0549 & [.0479, .0623]}
+%
+\providecommand{\McAuditVectorH}{4,0,396,878,0,34,0,1480,0,34,0,845}
+%
+\providecommand{\McAuditTailH}{ & T & 34 & [.0118, .0237] & .0700 & [.0284, .1337] & 845 & .0677 & [.0599, .0759]}
+%
+\providecommand{\McAuditVectorI}{4,0,0,1276,0,18,0,0,0,18,0,546}
+%
+\providecommand{\McAuditTailI}{EdNet first & F & 18 & [.0053, .0142] & .0190 & [.0050, .0484] & 546 & .0219 & [.0187, .0493]}
+%
+\providecommand{\McAuditVectorJ}{4,0,0,1219,0,24,0,0,0,24,0,650}
+%
+\providecommand{\McAuditTailJ}{ & T & 24 & [.0077, .0179] & .0250 & [.0082, .0530] & 650 & .0260 & [.0226, .0493]}
+%
+\providecommand{\McAuditVectorK}{2,0,0,40,0,0,0,0,0,40,0,881}
+%
+\providecommand{\McAuditTailK}{AS09 direct & F & 40 & [.0143, .0272] & .0205 & [.0090, .0484] & 881 & .0176 & [.0156, .0493]}
+%
+\providecommand{\McAuditVectorL}{2,0,0,119,0,0,0,0,0,119,0,3213}
+%
+\providecommand{\McAuditTailL}{ & T & 119 & [.0495, .0708] & .0600 & [.0388, .0861] & 3213 & .0643 & [.0605, .0681]}
+%
+\providecommand{\McAuditStable}{7}
+%
+\providecommand{\McAuditFinding}{No decision changed with fresh draws. The fixed-fit and two-level counts were 7 and 6 for both gain and the win--gain conjunction. For the restricted tree, the bounds allow 4--5 and 4 wins, respectively. The first-component tree retained 7 and 7 wins against all rivals and 8 and 7 against the direct readers.}
+%
+\providecommand{\McAuditContrast}{The XES conjunction and the AS09 direct-reader comparison each pass under F and fail under T even at the respective adverse bounds. The fixed-fit restricted comparison on EdNet remains sensitive to simulation error.}

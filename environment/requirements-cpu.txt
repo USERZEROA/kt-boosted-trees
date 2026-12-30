@@ -1,0 +1,12 @@
+# CPU side: the tree, its ablations, Best-LR+ and the paired analyses. Python 3.12.16.
+# Recorded for the CPU refits. p5/audit/route/train_route.py refuses other versions (see VERSIONS there).
+# With these versions a refit of the default tree on ASSISTments 2017 reproduced the original test exports
+# byte for byte (supplementary record, Section S11). Processor of the recorded refits: AMD EPYC 9554, four threads.
+numpy==2.5.5
+pandas==2.3.3
+scipy==1.18.1
+numba==0.68.1
+llvmlite==0.50.0
+scikit-learn==1.9.1
+xgboost==3.4.1
+threadpoolctl==3.8.0
